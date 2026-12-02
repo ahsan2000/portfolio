@@ -89,7 +89,7 @@
       if(s.key==='offers')s.overflow=0;
       s.hold=s.key==='offers'?height*(offerCards.length*.7+ .8):height*(i===0?1.15:.8)+s.overflow;
       s.start=cursor;cursor+=s.hold+transition;
-      const candidates = (i===1||s.key==='offers') ? [] : [...(s.inner.querySelectorAll?.('.section-heading, .hero-service-card, .side-project-card, .github-callout, .capability-grid>div, .consultation-grid>div, .approach li, .experience-list>article, .stack-explorer, .architecture-card, .video-frame, .contact-layout, .studio-identity') || [])];
+      const candidates = (i===1||s.key==='offers') ? [] : [...(s.inner.querySelectorAll?.('.section-heading, .hero-service-card, .side-project-card, .github-callout, .capability-grid>div, .consultation-grid>div, .approach li, .experience-list>article, .cloud-card, .cloud-toolchain, .stack-explorer, .architecture-card, .video-frame, .contact-layout, .studio-identity') || [])];
       s.reveals=candidates.map((node,index)=>{
         node.classList.add('section-motion');
         node.style.setProperty('--card-turn',`${index%2===0?1:-1}`);
@@ -117,7 +117,9 @@
       if(!visible){style(s.panel,'opacity','0');return;}
       const a=ease(incoming),b=ease(outgoing);
       style(s.panel,'zIndex',String(i+1));
-      style(s.panel,'opacity',(a*(1-b)).toFixed(3));
+      // Outgoing scene clears in the first half of the handover, incoming appears in the second.
+      const fadeIn=(i===0||(nativeOpening&&i===1))?1:ease(clamp((incoming-.5)*2)),fadeOut=ease(clamp(outgoing*2));
+      style(s.panel,'opacity',(fadeIn*(1-fadeOut)).toFixed(3));
 
       // Fade through the shared dark stage, without overlapping readable sections.
       style(s.panel,'transform',`translate3d(0,${px(((1-a)*.12-b*.08)*height)}px,0)`);

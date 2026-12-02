@@ -148,3 +148,24 @@
 .scene-scroll .scene-content .section-motion{filter:none!important}
 @media(max-width:900px){.scene-scroll .scene-stage{height:100svh}}
 @media(prefers-reduced-motion:reduce){.snake-ring-layer>img{animation:none!important}}
+
+/* Menu: numbered chapters plus quick links and profiles. */
+.menu-layout{grid-template-columns:minmax(0,1fr) minmax(240px,.42fr);align-items:start;gap:6vw;padding-block:5vh 32px}
+.menu-layout .menu-chapters a{display:flex;align-items:baseline;gap:18px;font-size:clamp(26px,3.4vw,50px);padding:9px 0}
+.menu-chapters small{flex:none;width:2.2em;font:500 12px/1 var(--font-tech,monospace);letter-spacing:.08em;color:#5eead4;translate:0 -.6em}
+.menu-chapters a span{flex:1}
+.menu-aside{display:grid;gap:34px;align-content:start;padding-top:12px}
+.menu-layout nav.menu-chapters,.menu-layout nav.menu-shortcuts{gap:0}
+.menu-aside .menu-label{margin:0 0 6px;font:600 11px/1.5 var(--font-tech,monospace);letter-spacing:.14em;color:#5eead4}
+.menu-layout .menu-shortcuts a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;font:500 17px/1.4 Inter,system-ui;letter-spacing:-.01em;color:#edf4f1}
+.menu-shortcuts a b{font-weight:400;color:#5eead4}
+.menu-layout .menu-shortcuts a:hover span{translate:8px 0;color:#5eead4}
+.menu-aside>.menu-note{font:14px/1.7 Inter,system-ui;color:#b9c5d6}
+@media(max-width:900px){
+  .menu-layout{grid-template-columns:1fr;gap:40px;padding-block:28px 40px}
+  .menu-layout .menu-chapters a{font-size:clamp(24px,6.4vw,38px);padding:12px 0;gap:14px}
+  .menu-aside{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;padding-top:0}
+  .menu-layout .menu-shortcuts a{font-size:15px;padding:10px 0}
+  .menu-aside>.menu-note{grid-column:1/-1}
+}
+@media(max-width:420px){.menu-aside{grid-template-columns:1fr}}

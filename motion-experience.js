@@ -5,7 +5,16 @@
   dialog.className = 'portfolio-menu';
   dialog.id = 'portfolio-menu';
   dialog.setAttribute('aria-label', 'Explore the portfolio');
-  dialog.innerHTML = `<div class="menu-top"><span>AHSAN NAWAZ / CLOUD & DEVOPS</span><button type="button" class="menu-close" autofocus>Close <span aria-hidden="true">×</span></button></div><div class="menu-layout"><nav aria-label="Portfolio chapters">${[['#top','Home'],['#work','Production work'],['#capabilities','What I offer'],['#engineering','Tech stack'],['#contact','Let’s talk']].map(([href,label],i)=>`<a href="${href}" style="--menu-order:${i}"><span>${label}</span></a>`).join('')}</nav><div class="menu-aside"><img src="assets/portfolio-logo.svg" width="96" height="96" alt=""><p>From code<br>to production.</p><span>Based in Pakistan.<br>Available worldwide.</span></div></div>`;
+  // Only offer in-page links whose target exists on this page (index and Upwork pages differ).
+  const onPage = ([href]) => href === '#top' || !!document.getElementById(href.slice(1));
+  const chapters = [['#top','Home'],['#work','Production work'],['#side-projects','Side projects'],['#capabilities','Services'],['#experience','Experience'],['#multi-cloud','Multi-cloud'],['#engineering','Tech stack'],['#contact','Let’s talk']].filter(onPage);
+  const shortcuts = [['assets/Ahsan-Nawaz-DevOps-Resume.pdf?v=20261024','Résumé (PDF)',true],['#video-cv','Video overview'],['#architecture','Delivery pipeline'],['#ai-infrastructure','AI & LLM infrastructure'],['#consulting','Consulting & reviews']].filter(([href,,external])=>external||onPage([href]));
+  const profiles = [['https://github.com/ahsan2000','GitHub'],['https://www.linkedin.com/in/ahsannz/','LinkedIn'],['https://www.upwork.com/freelancers/~0110eb49d43b69795a','Upwork'],['https://arc.dev/@productsbyahsan','Arc']];
+  const linkList = (items, offset) => items.map(([href,label,external],i)=>{
+    const ext = external || /^https?:/.test(href);
+    return `<a href="${href}" style="--menu-order:${offset+i}"${ext?' target="_blank" rel="noopener noreferrer"':''}><span>${label}</span>${ext?'<b aria-hidden="true">↗</b>':''}</a>`;
+  }).join('');
+  dialog.innerHTML = `<div class="menu-top"><span>AHSAN NAWAZ / CLOUD & DEVOPS</span><button type="button" class="menu-close" autofocus>Close <span aria-hidden="true">×</span></button></div><div class="menu-layout"><nav class="menu-chapters" aria-label="Portfolio chapters">${chapters.map(([href,label],i)=>`<a href="${href}" style="--menu-order:${i}"><small aria-hidden="true">${String(i+1).padStart(2,'0')}</small><span>${label}</span></a>`).join('')}</nav><div class="menu-aside"><nav class="menu-shortcuts" aria-label="Quick links"><p class="menu-label">QUICK LINKS</p>${linkList(shortcuts,chapters.length)}</nav><nav class="menu-shortcuts" aria-label="Profiles"><p class="menu-label">PROFILES</p>${linkList(profiles,chapters.length+shortcuts.length)}</nav><span class="menu-note">Based in Pakistan.<br>Available worldwide.</span></div></div>`;
   document.body.append(dialog);
   let opener;
   const close = () => { dialog.close(); document.body.classList.remove('menu-is-open'); document.querySelectorAll('.menu-toggle').forEach(b=>b.setAttribute('aria-expanded','false')); opener?.focus({preventScroll:true}); };
