@@ -1,3 +1,79 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thank you | Ahsan Nawaz</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="devops-theme.css?v=20261008-portfolio-logo"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"></head><body><main class="section" style="max-width:720px;margin:15vh auto"><p class="eyebrow">PROJECT BRIEF SUBMITTED</p><h1>Thanks for reaching out.</h1><p>Your brief has been submitted. I’ll reply to the email address you provided.</p><a class="button primary" href="index.html#contact">Back to portfolio ↗</a></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Thank you | Ahsan Nawaz</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261009-navy-teal-v2">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261009-navy-teal-v2">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261009-navy-teal-v2">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=20261203-form">
+  <style>
+    .ty { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; gap: 40px; padding: 28px var(--pad); position: relative; overflow: hidden; }
+    .ty::before { content: ""; position: absolute; left: 50%; top: 42%; width: min(900px, 120vw); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgb(94 234 212 / .16), transparent); filter: blur(40px); pointer-events: none; z-index: -1; }
+    .ty-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font: 600 15px/1.2 var(--display); }
+    .ty-brand small { display: block; font: 400 12px var(--body); color: var(--muted); }
+    .ty-main { align-self: center; max-width: 880px; display: grid; gap: 28px; }
+    .ty-check { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: var(--ink); box-shadow: 0 0 0 10px rgb(94 234 212 / .12), 0 0 60px 8px rgb(94 234 212 / .35); }
+    .ty-check svg { width: 34px; height: 34px; }
+    .ty-check path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: ty-draw .7s .35s var(--ease) forwards; }
+    .ty h1 { font-size: clamp(52px, 10vw, 150px); letter-spacing: -.06em; line-height: .9; }
+    .ty h1 em { font-style: normal; color: var(--mint); }
+    .ty-lede { font: 500 clamp(19px, 1.8vw, 26px)/1.4 var(--display); letter-spacing: -.015em; color: var(--muted); max-width: 640px; }
+    .ty-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .ty-steps li { padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); font-size: 15px; color: var(--muted); }
+    .ty-steps b { display: block; font: 600 13px var(--display); color: var(--mint); margin-bottom: 8px; }
+    .ty-steps strong { display: block; color: var(--fg); font-weight: 600; margin-bottom: 2px; }
+    .ty-steps li.is-done { border-color: rgb(94 234 212 / .45); }
+    .ty-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .ty-foot { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+    .ty-main > * { opacity: 0; transform: translateY(24px); animation: ty-in .9s var(--ease) forwards; }
+    .ty-main > :nth-child(2) { animation-delay: .08s; }
+    .ty-main > :nth-child(3) { animation-delay: .16s; }
+    .ty-main > :nth-child(4) { animation-delay: .24s; }
+    .ty-main > :nth-child(5) { animation-delay: .32s; }
+    @keyframes ty-in { to { opacity: 1; transform: none; } }
+    @keyframes ty-draw { to { stroke-dashoffset: 0; } }
+    @media (max-width: 720px) { .ty-steps { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) {
+      .ty-main > *, .ty-check path { animation: none; opacity: 1; transform: none; stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ty">
+    <header>
+      <a class="ty-brand" href="index.html" aria-label="Ahsan Nawaz — portfolio home">
+        <img src="assets/portfolio-logo.svg?v=20261009-navy-teal-v2" width="36" height="36" alt="">
+        <span>Ahsan Nawaz<small>Cloud &amp; DevOps Engineer</small></span>
+      </a>
+    </header>
+
+    <main class="ty-main">
+      <div class="ty-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <p class="eyebrow">Brief received</p>
+      <h1>Thanks, <em>talk soon.</em></h1>
+      <p class="ty-lede">Your brief landed in my inbox. I read every one myself and will reply to the email you gave, usually within one business day.</p>
+      <div>
+        <ol class="ty-steps">
+          <li class="is-done"><b>01 ✓</b><strong>Brief sent</strong>Your goal, stack, and timeline are with me.</li>
+          <li><b>02</b><strong>I reply by email</strong>Questions on scope, or a free 30-minute intro call.</li>
+          <li><b>03</b><strong>Clear proposal</strong>Scope, deliverables, and pricing before work starts.</li>
+        </ol>
+      </div>
+    </main>
+
+    <footer class="ty-foot">
+      <div class="ty-actions">
+        <a class="btn btn-primary" href="index.html">Back to portfolio <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/ahsannz/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+      <span style="align-self:center">© 2026 Ahsan Nawaz · Karachi, Pakistan · Remote worldwide</span>
+    </footer>
+  </div>
+</body>
+</html>
