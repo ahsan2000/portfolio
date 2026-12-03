@@ -143,34 +143,79 @@
   }
   const status = $('.hero-status');
   if (motion && status) {
-    const text = $('.hero-status-text', status), bar = $('.hero-status-bar', status);
+    const log = $('.hero-status-log', status), clock = $('.hero-status-clock', status);
+    const stages = [...status.querySelectorAll('.hero-status-stages li')];
     // Illustrative pipeline, not a claim about a real system.
+    // [kind, label, detail, seconds on the fake clock, stage index]
     const steps = [
-      ['git push origin main', 'run'],
-      ['build · all tests passed', 'ok'],
-      ['trivy scan · 0 critical', 'ok'],
-      ['terraform apply · no drift', 'ok'],
-      ['helm upgrade api --atomic', 'run'],
-      ['rollout · 3/3 pods ready', 'ok'],
-      ['live · all checks healthy', 'live']
+      ['cmd', 'git push origin main', '', 1, 0],
+      ['job', 'build', ' · docker image', 38, 0],
+      ['job', 'test', ' · all suites passed', 52, 1],
+      ['job', 'scan', ' · trivy · 0 critical', 14, 2],
+      ['job', 'terraform plan', ' · no drift', 21, 3],
+      ['cmd', 'helm upgrade api --atomic', '', 6, 4],
+      ['job', 'rollout', ' · 3/3 pods ready', 33, 4],
+      ['live', 'live', ' · all checks healthy', 0, 5]
     ];
-    let step = 0, typing = 0;
-    const show = () => {
-      const [line, state] = steps[step];
-      status.className = `hero-status is-${state}`;
-      bar.style.setProperty('--step', ((step + 1) / steps.length).toFixed(3));
-      let n = 0; clearInterval(typing);
-      typing = setInterval(() => { text.textContent = line.slice(0, ++n); if (n >= line.length) clearInterval(typing); }, 24);
+    const fmt = t => `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    // Only advance while the hero is on screen and the tab is visible.
+    const active = () => !document.hidden && heroA < .3 && (lenis ? lenis.scroll : scrollY) < vh * 2;
+    const hold = async ms => { await wait(ms); while (!active()) await wait(400); };
+    const setStage = (now, done) => stages.forEach((li, i) => {
+      li.classList.toggle('is-on', i < done);
+      li.classList.toggle('is-now', i === now && i >= done);
+    });
+    const addLine = cls => {
+      const line = document.createElement('p');
+      line.className = `hs-line ${cls}`;
+      line.innerHTML = '<span class="hs-ico"></span><span class="hs-text"><span></span><em></em></span><span class="hs-time"></span>';
+      log.append(line);
+      while (log.children.length > 6) log.firstElementChild.remove();
+      return line;
     };
-    const tick = () => {
-      // Only run while the hero is on screen and the tab is visible.
-      if (!document.hidden && heroA < .3 && (lenis ? lenis.scroll : scrollY) < vh * 2) {
-        step = (step + 1) % steps.length;
-        show();
+    async function run() {
+      for (;;) {
+        status.className = 'hero-status is-reset';
+        await wait(450);
+        log.textContent = ''; clock.textContent = fmt(0); setStage(-1, 0);
+        status.className = 'hero-status';
+        let elapsed = 0;
+        for (let s = 0; s < steps.length; s++) {
+          const [kind, label, detail, secs, stage] = steps[s];
+          await hold(kind === 'cmd' ? 550 : 260);
+          const line = addLine(kind === 'live' ? 'is-live' : kind === 'cmd' ? 'is-cmd is-typing' : 'is-run');
+          const main = line.querySelector('.hs-text span'), em = line.querySelector('em');
+          if (kind === 'live') {
+            setStage(-1, 5); status.className = 'hero-status is-live';
+            main.textContent = label; em.textContent = detail;
+            await hold(4200);
+            break;
+          }
+          setStage(stage, stage);
+          if (kind === 'cmd') {
+            for (let n = 1; n <= label.length; n++) { main.textContent = label.slice(0, n); await wait(28 + Math.random() * 34); }
+            line.classList.remove('is-typing');
+            await hold(320);
+            line.className = 'hs-line is-run';
+          } else {
+            main.textContent = label; em.textContent = ' …';
+          }
+          // Spin while the fake clock runs through the job's duration.
+          const t0 = performance.now(), dur = 650 + secs * 18;
+          for (let f = 0; f < 1; f = Math.min(1, (performance.now() - t0) / dur)) {
+            clock.textContent = fmt(Math.round(elapsed + secs * f));
+            await wait(60);
+          }
+          elapsed += secs; clock.textContent = fmt(elapsed);
+          em.textContent = detail;
+          line.querySelector('.hs-time').textContent = `${secs}s`;
+          line.className = 'hs-line is-ok';
+          if (steps[s + 1][4] !== stage) setStage(-1, stage + 1);
+        }
       }
-      setTimeout(tick, steps[step][1] === 'live' ? 3600 : 1700);
-    };
-    setTimeout(() => { show(); setTimeout(tick, 1700); }, 1600);
+    }
+    setTimeout(run, 1500);
   }
 
   function updateHero() {
@@ -188,7 +233,15 @@
     heroPin.style.setProperty('--it', `${((vh - h0) / 2 * (1 - a)).toFixed(1)}px`);
     heroPin.style.setProperty('--il', `${((vw - w0) / 2 * (1 - a)).toFixed(1)}px`);
     heroPin.style.setProperty('--ir', `${(28 * (1 - a)).toFixed(1)}px`);
-    heroPin.style.setProperty('--k', lerp(k0, 1.06, a).toFixed(4));
+    // Full-bleed end frame: size the photo to the viewport height and drop it so the top of
+    // the hair clears the header, instead of centre-cropping a vmax square (which cut the head).
+    const D = Math.min(S * 1.06, vh * (mob ? 1.06 : 1.25));
+    const tyEnd = (mob ? 72 : 84) - D * .03 - vh / 2 + D / 2;
+    heroPin.style.setProperty('--k', lerp(k0, D / S, a).toFixed(4));
+    heroPin.style.setProperty('--ty', `${(tyEnd * a).toFixed(1)}px`);
+    const focus = smooth(clamp(a / .3));
+    heroPin.style.setProperty('--blur', `${(6 * (1 - focus)).toFixed(2)}px`);
+    heroPin.style.setProperty('--dim', (.78 + .22 * focus).toFixed(3));
     heroPin.style.setProperty('--out', smooth(clamp((p - .9) / .1)).toFixed(4));
     const b = clamp((p - .4) / .46);
     const on = Math.round(b * words.length);
