@@ -18,33 +18,29 @@ Open http://localhost:8000. No build step is required.
 
 ## Active files
 
-- `styles.css` and `devops-theme.css`: shared responsive layout and visual styling.
-- `clarity-theme.css`: midnight navy, teal, and soft blue theme and service overview.
-- `script.js`: reveal behavior, navigation, ticker measurement, and opening layout.
-- `cinematic.css` and `cinematic.js`: responsive centered hero, assembling skill lettering, section background labels, scroll perspective, and lightweight background atmosphere.
-- `portfolio-atmosphere.js`: brief terminal loading screen before the hero animation.
-- `section-effects.js`: pause decorative animations outside the viewport.
-- `stack-explorer.js`: accessible engineering stack tabs, mobile swipe gestures, and optional tour.
-- `ai-diagram.js`: interactive AI and delivery architecture diagrams with motion controls.
-- `page-mascot.js`: original riso fox and AI drone, viewport-based section and project messages, randomized dwell messages, and interaction-triggered reaction loading.
-- `contact-form.js`: AJAX enquiry submission and confirmation navigation.
-- `assets/`: active project previews, tool icons, optimized fox sprites, sharing thumbnail, résumé, and attribution notices.
+The main page (`index.html`) is a scroll-scene experience built on one stylesheet and one script:
 
-Both pages use the cinematic navy-and-mint hero, responsive portrait, animated skill lettering, and CSS perspective effects. The opening loader runs on page load and refresh. Effects respect system reduced-motion settings; background activity pauses when the page is hidden. The old WebGL scene and its Three.js runtime are no longer shipped.
+- `site.css`: all styles for the main page. Pinned scenes read a single `--p`/`--a` custom property written by JS.
+- `site.js`: smooth scroll (Lenis), pinned scenes (hero → manifesto, impact numbers, horizontal work reel, stacking service cards, scroll-drawn delivery pipeline), chapter indicator, theme switch, cursor, marquee, brief drawer and form submission.
+- `assets/vendor/lenis.min.js`: Lenis 1.3.30 smooth scrolling (MIT, see `assets/vendor/lenis-LICENSE.txt`).
+
+Everything degrades to a static, readable page with reduced-motion settings or without JavaScript.
+
+`upwork.html` and `thank-you.html` still use the earlier stylesheets and scripts (`styles.css`, `devops-theme.css`, `cinematic.*`, `scene-scroll.*`, `page-mascot.js`, etc.), so keep those files until those pages are migrated.
 
 ## Contact form
 
-The main page submits through FormSubmit to `productsbyahsan@gmail.com`. Inbox delivery requires the service's one-time email activation. The keyboard-accessible slider is an interaction check, not a server-verified CAPTCHA. Failed submissions preserve the draft; API acceptance does not guarantee inbox delivery.
+Both the inline contact form and the quick-brief drawer submit through FormSubmit to `productsbyahsan@gmail.com`. Inbox delivery requires the service's one-time email activation. Spam protection is a honeypot field; selected service chips arrive as a single `services` field. Failed submissions preserve the draft; API acceptance does not guarantee inbox delivery.
 
 ## Deployment
 
-The site uses GitHub Pages with the repository root as its publishing source. Keep the empty `.nojekyll` file in the root so Pages serves the static HTML, CSS, and JavaScript directly. This also prevents Jekyll from parsing reference Markdown files such as `prompt.md` as Liquid templates.
+The site uses GitHub Pages with the repository root as its publishing source. Keep the empty `.nojekyll` file in the root so Pages serves the static HTML, CSS, and JavaScript directly.
 
 Commit and push `.nojekyll` with the site updates, then check that the GitHub Pages deployment succeeds. Rerun PageSpeed Insights to measure deployed performance.
 
 ## Attribution and license
 
-The earlier visual design drew on the supplied ThreeUI Kage reference; the current cinematic layout adapts the supplied Renando portfolio reference to Ahsan’s own content and assets.
+The main page’s scroll-scene design is original to this portfolio. `upwork.html` still uses the earlier cinematic layout, which adapted the supplied Renando portfolio reference to Ahsan’s own content and assets.
 
 The fox sprites are from Koboyo page-mascot by Kamran Ahmed. Their MIT license is preserved in `assets/page-mascot-LICENSE.txt`. Tool icon sources are documented in `assets/tools/README.md`.
 

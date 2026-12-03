@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Cloud & DevOps Engineer with 4+ years across banking, Kubernetes, AWS, Azure, CI/CD, Terraform, disaster recovery, and live AI platforms. Also builds and launches websites and apps.">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#070b14">
   <meta property="og:title" content="Ahsan Nawaz | Cloud &amp; DevOps Engineer">
   <meta property="og:description" content="Cloud & DevOps Engineer with 4+ years across banking, Kubernetes, AWS, Azure, CI/CD, Terraform, disaster recovery, and live AI platforms. Also builds and launches websites and apps.">
   <meta property="og:type" content="website">
@@ -15,7 +15,9 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Ahsan Nawaz",
+    "jobTitle": "Cloud & DevOps Engineer",
     "description": "I'm a Cloud & DevOps Engineer based in Pakistan with 4+ years of production experience in cloud infrastructure, Kubernetes, CI/CD, and automation. I also build and launch websites and apps.",
+    "url": "https://ahsan2000.github.io/portfolio/",
     "sameAs": [
       "https://github.com/ahsan2000",
       "https://www.linkedin.com/in/ahsannz/"
@@ -38,588 +40,471 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261009-navy-teal-v2">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261009-navy-teal-v2">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261009-navy-teal-v2">
-  <script>document.documentElement.classList.add('js')</script>
-  <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
   <link rel="preload" href="assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="devops-theme.css?v=20261125-simple-loader">
-  <link rel="stylesheet" href="clarity-theme.css?v=20261124-card-fix">
-  <script src="script.js?v=20261127-scene-owner" defer></script>
-  <script src="stack-explorer.js?v=20261125-sakuga-tabs" defer></script>
-  <script src="contact-form.js?v=20261125-sakuga-input" defer></script>
-  <script src="section-effects.js?v=20261202-cloud-map" defer></script>
-  <script src="button.js?v=20261125" defer></script>
-  <script src="slider.js?v=20261125" defer></script>
-  <script src="input.js?v=20261125" defer></script>
-  <script src="tabs.js?v=20261125" defer></script>
-  <link rel="stylesheet" href="sakuga-portfolio.css?v=20261126-hero-cta">
-  <script src="sakuga-portfolio.js?v=20261125-input" defer></script>
-
-  <script src="ai-diagram.js?v=20261024-foundry" defer></script>
-  <script src="page-mascot.js?v=20261127-compositor-motion" defer></script>
-  <link rel="stylesheet" href="cinematic.css?v=20261124-wide-short-services">
-  <link rel="stylesheet" href="studio-theme.css?v=20261202-cloud-map">
-  <script src="portfolio-atmosphere.js?v=20261125-simple-loader" defer></script>
-  <script src="cinematic.js?v=20261127-scene-owner" defer></script>
-  <link rel="stylesheet" href="scene-scroll.css?v=20261126-section-motion">
-  <link rel="stylesheet" href="responsive-layout.css?v=20261126-nav-spacing6">
-  <script src="scene-scroll.js?v=20261202-cloud-map" defer></script>
-  <script src="headline-words.js?v=20261126-alternate2" defer></script>
-  <script src="project-details.js?v=20261126-scrollfix" defer></script>
-  <link rel="stylesheet" href="motion-experience.css?v=20261202-menu">
-  <script src="motion-experience.js?v=20261202-menu" defer></script>
+  <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/ahsan-rim-1254.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="site.css?v=20261203-scenes">
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="site.js?v=20261203-scenes" defer></script>
 </head>
-<body class="clarity-theme cinematic">
-  <div id="portfolio-loader" role="status" aria-label="Loading Ahsan Nawaz’s portfolio">
-    <div class="loader-inner"><span class="loader-mark">AN<span></span></span><p>$ kubectl get portfolio -n ahsan-nawaz</p><div class="loader-track"><i></i></div><div class="loader-meta"><span>Preparing the experience</span><b aria-hidden="true">0%</b></div></div>
-  </div>
-  <div class="cinema-atmosphere" aria-hidden="true"><span></span><span></span><i></i></div>
-  <div class="chapter-backdrop" aria-hidden="true"><span></span><span></span></div>
+<body>
   <a class="skip-link" href="#work">Skip to selected work</a>
-  <div class="scroll-progress" aria-hidden="true"><span></span></div>
-  <a class="back-to-top" href="#top" aria-label="Back to top">↑</a>
-  <div class="cloud-stage parallax-world">
-    <div class="scene-fallback" aria-hidden="true"><span>☁</span><strong>KUBERNETES</strong><div class="fallback-nodes"><i></i><i></i><i></i></div><small>COMMIT → BUILD → VERIFY → DEPLOY</small></div>
-    <canvas id="cloud-scene" aria-label="Three-dimensional cloud infrastructure, Kubernetes network, and deployment pipeline" role="img"></canvas>
-  </div>
-  <div class="parallax-scrim" aria-hidden="true"></div>
-  <div class="scene-controls background-controls"><sakuga-button variant="secondary" id="scene-toggle" type="button" aria-pressed="false">Pause motion</sakuga-button><span>BACKGROUND MOTION</span></div>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Ahsan Nawaz portfolio home">
-      <span class="brand-mark"><img src="assets/portfolio-logo.svg?v=20261009-navy-teal-v2" width="42" height="42" alt="" decoding="async"></span>
-      <span>Ahsan Nawaz<span class="brand-role">CLOUD &amp; DEVOPS ENGINEER</span></span>
+  <div class="backdrop" aria-hidden="true"><div class="backdrop-glow"></div><div class="backdrop-grid"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><b class="cursor-label"></b></span></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="nav">
+    <a class="nav-brand" href="#top" aria-label="Ahsan Nawaz — back to top">
+      <img src="assets/portfolio-logo.svg?v=20261009-navy-teal-v2" width="36" height="36" alt="">
+      <span>Ahsan Nawaz<small>Cloud &amp; DevOps Engineer</small></span>
     </a>
-    <nav class="theme-nav" aria-label="Main navigation"><sakuga-button variant="secondary" class="sakuga-link nav-contact" data-href="#contact">Let’s talk ↗</sakuga-button></nav>
+    <p class="nav-chapter" aria-hidden="true"><span class="nav-chapter-num">00</span><span class="nav-chapter-rule"><i></i></span><span class="nav-chapter-name">Intro</span></p>
+    <div class="nav-actions">
+      <button class="nav-cta magnetic" type="button" data-open-brief><span class="pulse" aria-hidden="true"></span>Start a project</button>
+      <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
+    </div>
   </header>
 
-  <header class="mobile-site-header" aria-label="Mobile site header">
-    <div class="mobile-header-row"><a class="mobile-identity" href="#top"><img src="assets/portfolio-logo.svg" width="28" height="28" alt=""><span>Ahsan Nawaz</span></a><a class="mobile-contact" href="#contact">Let’s talk</a></div>
-    <nav class="mobile-nav-links" aria-label="Mobile navigation"></nav>
-  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Chapters">
+      <ol>
+        <li><a href="#top"><span>01</span>Intro</a></li>
+        <li><a href="#impact"><span>02</span>Impact</a></li>
+        <li><a href="#work"><span>03</span>Work</a></li>
+        <li><a href="#services"><span>04</span>Services</a></li>
+        <li><a href="#pipeline"><span>05</span>Process</a></li>
+        <li><a href="#platforms"><span>06</span>Platforms</a></li>
+        <li><a href="#experience"><span>07</span>Experience</a></li>
+        <li><a href="#side-projects"><span>08</span>After hours</a></li>
+        <li><a href="#contact"><span>09</span>Contact</a></li>
+      </ol>
+    </nav>
+    <div class="menu-side">
+      <p>Remote, worldwide · Karachi, Pakistan</p>
+      <a href="assets/Ahsan-Nawaz-DevOps-Resume.pdf?v=20261024" target="_blank" rel="noopener noreferrer">Résumé (PDF) ↗</a>
+      <a href="https://www.linkedin.com/in/ahsannz/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a href="https://github.com/ahsan2000" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://www.upwork.com/freelancers/~0110eb49d43b69795a" target="_blank" rel="noopener noreferrer">Upwork ↗</a>
+    </div>
+  </div>
 
   <main id="top">
-    <div class="story-track parallax-track" id="journey">
-    <section data-backdrop="PORTFOLIO" class="hero parallax-story" aria-labelledby="hero-title">
-      <div class="cinema-meta"><span>CLOUD &amp; DEVOPS ENGINEER<br><small>BUILD · DEPLOY · KEEP IT RUNNING</small></span><a class="availability-pill" href="#contact"><span aria-hidden="true"></span> Available for projects</a></div>
-      <div class="cinema-word" aria-hidden="true">PORTFOLIO</div>
-      <div class="story-panels">
-        <div class="hero-copy story-panel" id="story-panel-0" data-phase="0">
-          <p class="eyebrow hero-intro">AHSAN NAWAZ · MULTI-CLOUD &amp; DEVOPS ENGINEER</p>
-          <h1 id="hero-title" aria-label="Build with purpose. Deploy with confidence."><span class="hero-heading-line"><span class="hero-prefix"><b class="hero-word" style="--word:0">Build</b> <b class="hero-word" style="--word:1">with</b></span> <b class="hero-word rotating-word" data-rotate="build" style="--word:2">purpose.</b></span><span class="hero-heading-line"><span class="hero-prefix"><b class="hero-word" style="--word:3">Deploy</b> <b class="hero-word" style="--word:4">with</b></span> <em class="hero-word rotating-word" data-rotate="deploy" style="--word:5">confidence.</em></span></h1>
-          <p class="cinema-role">From your first deployment to production at scale.</p>
-          <p class="hero-text"><span class="hero-intro-desktop">I engineer resilient multi-cloud infrastructure and automated delivery pipelines, backed by 4+ years of production DevOps experience across digital banking and technology platforms.</span><span class="hero-intro-mobile">Resilient multi-cloud infrastructure. Automated delivery. 4+ years of production DevOps experience.</span></p>
-          <div class="hero-actions"><sakuga-button variant="secondary" class="sakuga-link hero-explore" data-href="#work">Explore my work</sakuga-button></div>
-          <dl class="hero-mobile-proof" aria-label="Production experience"><div><dt>4+</dt><dd>Years in production</dd></div><div><dt>150+</dt><dd>Kubernetes nodes</dd></div><div><dt>Multi-cloud</dt><dd>Infrastructure</dd></div></dl>
-          <p class="cinema-location">↗ KARACHI, PAKISTAN · REMOTE WORLDWIDE</p>
+
+    <!-- ============ SCENE 1 · HERO → MANIFESTO (pinned) ============ -->
+    <section class="scene scene-hero" data-scene="hero" data-chapter="Intro" aria-labelledby="hero-title">
+      <div class="pin">
+        <div class="hero-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="hero-portrait">
+          <img src="assets/ahsan-rim-800.webp" srcset="assets/ahsan-rim-480.webp 480w, assets/ahsan-rim-800.webp 800w, assets/ahsan-rim-1254.webp 1254w" sizes="(max-width: 760px) 70vw, 40vw" width="1254" height="1254" alt="Portrait of Ahsan Nawaz" fetchpriority="high" decoding="async">
+          <span class="hero-portrait-shade"></span>
         </div>
-        <figure class="cinema-portrait">
-          <div class="portrait-frame"><img src="assets/ahsan-rim-800.webp" srcset="assets/ahsan-rim-480.webp 480w, assets/ahsan-rim-800.webp 800w, assets/ahsan-rim-1254.webp 1254w" sizes="(max-width: 760px) 80vw, 44vw" width="1254" height="1254" alt="Ahsan Nawaz, Cloud and DevOps Engineer" fetchpriority="high" decoding="async"></div>
-        </figure>
-        <aside class="cinema-facts" aria-label="Production experience">
-          <p class="cinema-motto">Ship with confidence.<br>Keep production running.</p>
-          <div><strong>4<span>+</span></strong><span>YEARS IN<br>PRODUCTION DEVOPS</span></div>
-          <div><strong>150<span>+</span></strong><span>KUBERNETES<br>NODES</span></div>
-          <div><strong class="fact-word">Multi-cloud</strong><span>INFRASTRUCTURE<br>&amp; AUTOMATION</span></div>
-          <a class="cinema-resume" href="assets/Ahsan-Nawaz-DevOps-Resume.pdf?v=20261024" target="_blank" rel="noopener noreferrer">↓ View résumé</a>
-        </aside>
-      </div>
-      <div class="cinema-bottom"><a href="#video-cv">▷ Portfolio overview</a><a href="#work">SCROLL TO DISCOVER ↓</a><span>CLOUD · CODE · PRODUCTION</span></div>
-    </section>
-    </div>
 
-    <div class="studio-showcase" aria-label="Explore selected projects">
-      <a href="#bank-digital" class="studio-shot"><img src="assets/bank-al-habib-digital-horizontal.webp" width="1280" height="640" alt="AL Habib Digital project" decoding="async"><span>Banking infrastructure <b>AL Habib Digital</b></span></a>
-      <a href="#digimate" class="studio-shot"><img src="assets/digimate-horizontal.webp" width="1280" height="640" alt="DigiMate AI platform project" decoding="async"><span>Cloud &amp; AI platforms <b>AL Habib DigiMate</b></span></a>
-      <a href="#tekrevol" class="studio-shot"><img src="assets/tekrevol-horizontal.webp" width="1280" height="640" alt="TekRevol infrastructure project" decoding="async"><span>Production operations <b>TekRevol</b></span></a>
-    </div>
-
-    <aside class="studio-identity" aria-label="About Ahsan Nawaz">
-      <div class="studio-person"><img src="assets/ahsan-rim-480.webp" width="480" height="480" alt="Ahsan Nawaz" loading="lazy"><div><p>YOUR ENGINEER, FROM BUILD TO PRODUCTION</p><h2>Ahsan Nawaz.</h2><span>Based in Pakistan. Working worldwide.</span></div></div>
-      <div class="studio-proof"><div><strong>4+</strong><span>Years in production</span></div><div><strong>150+</strong><span>Kubernetes nodes</span></div><div class="multi-cloud-proof"><strong>Multi-cloud</strong><span>Infrastructure &amp; automation</span></div><a href="assets/Ahsan-Nawaz-DevOps-Resume.pdf?v=20261024" target="_blank" rel="noopener noreferrer">View résumé</a></div>
-    </aside>
-
-    <div class="cinema-services" data-backdrop="LET’S TALK">      <aside class="hero-service-card" aria-label="How I help your team">
-        <span class="service-card-label">FROM CODE TO PRODUCTION</span>
-        <h2><span class="service-title-first">Your product.</span><span class="service-title-second">From idea to live.</span></h2>
-        <ol><li><span>01</span><div><strong>Build your product</strong><p>Full-stack websites and KMP applications.</p></div></li><li><span>02</span><div><strong>Take it live</strong><p>Cloud, hosting, domains, DNS, SSL, and CI/CD.</p></div></li><li><span>03</span><div><strong>Keep it reliable</strong><p>Monitoring, troubleshooting, and production support.</p></div></li></ol>
-        <a href="#capabilities">Explore my services <span aria-hidden="true">↗</span></a>
-      </aside></div>
-
-    <div class="scroll-ticker command-ticker" aria-hidden="true">
-      <div class="ticker-track"><span><code><b>$</b> kubectl get pods -A</code><code><b>$</b> terraform plan</code><code><b>$</b> helm list -A</code><code><b>$</b> docker ps</code><code><b>$</b> ansible all -m ping</code><code><b>$</b> git status</code><code><b>$</b> nginx -t</code><code><b>$</b> argocd app list</code></span><span><code><b>$</b> kubectl get pods -A</code><code><b>$</b> terraform plan</code><code><b>$</b> helm list -A</code><code><b>$</b> docker ps</code><code><b>$</b> ansible all -m ping</code><code><b>$</b> git status</code><code><b>$</b> nginx -t</code><code><b>$</b> argocd app list</code></span></div>
-    </div>
-
-
-
-    <section data-backdrop="PROJECTS" class="section" id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <p class="eyebrow">SELECTED DEVOPS WORK</p>
-        <h2 id="work-title">Built to ship.<br><span>Made to last.</span></h2>
-        <p>Selected work across banking, AI services, and technology platforms. These summaries describe my own contribution while keeping internal architecture and confidential details private.</p>
-      </div>
-
-      <div class="project-grid">
-        <article class="project-card featured" id="bank-digital">
-          <div class="project-preview"><img src="assets/bank-al-habib-digital-horizontal.webp" srcset="assets/bank-al-habib-digital-horizontal-640.webp 640w, assets/bank-al-habib-digital-horizontal.webp 1280w" sizes="(max-width: 820px) calc(100vw - 48px), (max-width: 1180px) calc((100vw - 64px) / 2), 558px" alt="AL Habib Digital banking app on two phones, adapted for a horizontal preview" width="1280" height="640" loading="lazy" decoding="async"></div>
-          <div class="project-number">01</div>
-          <div class="project-content">
-            <p class="project-type">Employment contribution · Banking · On-prem RKE2</p>
-            <h3>Bank AL Habib Digital</h3>
-            <dl class="case-study"><div><dt>Challenge</dt><dd>Backend architecture and recovery readiness for digital banking at a bank serving 2 million+ customers.</dd></div><div><dt>My work</dt><dd>Designed the Kubernetes microservices backend with ELK logging and RabbitMQ messaging. Implemented a secondary cluster and database replication, plus Prometheus/Grafana dashboards, alerts, and notifications.</dd></div><div><dt>Outcome</dt><dd>Validated application connectivity, login, and transaction flows during DR failover testing; enabled proactive backend monitoring.</dd></div></dl>
-            <a href="https://www.bankalhabib.com/alhabib-digital" target="_blank" rel="noopener noreferrer" aria-label="View Bank AL Habib Digital public platform in a new tab">View public platform <span aria-hidden="true">↗</span></a>
+        <div class="hero-layer">
+          <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>Available for new projects · Remote worldwide</p>
+          <h1 id="hero-title" class="hero-name" aria-label="Ahsan Nawaz, Cloud and DevOps Engineer">
+            <span class="hero-row" aria-hidden="true" data-letters>Ahsan</span>
+            <span class="hero-row hero-row-2" aria-hidden="true" data-letters>Nawaz</span>
+          </h1>
+          <div class="hero-foot">
+            <p class="hero-role">Cloud &amp; DevOps Engineer.<br><span>I build it, ship it, and keep it running.</span></p>
+            <p class="hero-scroll" aria-hidden="true"><span>Scroll</span><i></i></p>
+            <p class="hero-proof"><b>4+</b> years in production<br>Banking · AI · Product teams</p>
           </div>
-        </article>
-
-        <article class="project-card" id="digimate">
-          <div class="project-preview"><img src="assets/digimate-horizontal.webp" srcset="assets/digimate-horizontal-640.webp 640w, assets/digimate-horizontal.webp 1280w" sizes="(max-width: 820px) calc(100vw - 48px), (max-width: 1180px) calc((100vw - 64px) / 2), 558px" alt="AL Habib DigiMate welcome interface, adapted for a horizontal preview" width="1280" height="640" loading="lazy" decoding="async"></div>
-          <div class="project-number">02</div>
-          <div class="project-content">
-            <p class="project-type">Employment contribution · AI Services · Azure AKS</p>
-            <h3>Bank AL Habib DigiMate</h3>
-            <dl class="case-study"><div><dt>Challenge</dt><dd>Reliable infrastructure and repeatable delivery for a customer-facing AI assistant.</dd></div><div><dt>My work</dt><dd>Designed and deployed AKS, VMs, App Service, MongoDB clusters, Redis, Log Analytics, and private networking. Set up RAG and Microsoft Foundry model configuration, and worked with Ollama.</dd></div><div><dt>Outcome</dt><dd>DigiMate is live. Isolated the banking and chatbot backends and configured HTTPS/TLS.</dd></div></dl>
-            <a href="https://www.bankalhabib.com/" target="_blank" rel="noopener noreferrer" aria-label="View Bank AL Habib DigiMate public platform in a new tab">View public platform <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-
-
-        <article class="project-card" id="tekrevol">
-          <div class="project-preview"><img src="assets/tekrevol-horizontal.webp" srcset="assets/tekrevol-horizontal-640.webp 640w, assets/tekrevol-horizontal.webp 1280w" sizes="(max-width: 820px) calc(100vw - 48px), (max-width: 1180px) calc((100vw - 64px) / 2), 558px" alt="TekRevol logo on a slate background" width="1280" height="640" loading="lazy" decoding="async"></div>
-          <div class="project-number">03</div>
-          <div class="project-content">
-            <p class="project-type">Employment contribution · Technology Services · AWS</p>
-            <h3>TekRevol</h3>
-            <dl class="case-study"><div><dt>Challenge</dt><dd>Manual delivery across mobile, web, and backend workloads made releases harder to repeat.</dd></div><div><dt>My work</dt><dd>Provisioned client AWS infrastructure with Terraform. Automated website releases through Jenkins, S3, and Ansible on EC2; scripted SonarQube and Trivy checks to block staging deployments when vulnerabilities were flagged.</dd></div><div><dt>Outcome</dt><dd>Replaced manual website deployments with an automated release workflow. Automated nightly MongoDB/PostgreSQL backups to S3 and validated database restores.</dd></div></dl>
-            <a href="https://www.tekrevol.com/" target="_blank" rel="noopener noreferrer" aria-label="View TekRevol public platform in a new tab">View public platform <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article class="project-card" id="rise-up-kings">
-          <div class="project-preview"><img src="assets/rise-up-kings-horizontal.webp" srcset="assets/rise-up-kings-horizontal-640.webp 640w, assets/rise-up-kings-horizontal.webp 1280w" sizes="(max-width: 820px) calc(100vw - 48px), (max-width: 1180px) calc((100vw - 64px) / 2), 558px" alt="Rise Up Kings splash screen on a phone, in a horizontal product presentation" width="1280" height="640" loading="lazy" decoding="async"></div>
-          <div class="project-number">04</div>
-          <div class="project-content">
-            <p class="project-type">Employment contribution · Membership Platform · AWS</p>
-            <h3>Rise Up Kings</h3>
-            <dl class="case-study"><div><dt>Challenge</dt><dd>Production changes and urgent hotfixes needed to reach customers without interrupting service.</dd></div><div><dt>My work</dt><dd>Automated AWS production deployment through Bitbucket CI/CD.</dd></div><div><dt>Outcome</dt><dd>Automated production release and hotfix delivery through a repeatable pipeline.</dd></div></dl>
-            <a href="https://www.riseupkings.com/" target="_blank" rel="noopener noreferrer" aria-label="View Rise Up Kings public platform in a new tab">View public platform <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-      </div>
-
-
-    </section>
-
-    <section data-backdrop="SIDE PROJECTS" class="section side-projects" id="side-projects" aria-labelledby="side-projects-title">
-      <div class="section-heading">
-        <p class="eyebrow">SIDE PROJECTS · PERSONAL IDEAS</p>
-        <h2 id="side-projects-title">Built After Hours.</h2>
-        <p>A little curiosity, a real-world problem, and something of my own. Personal apps I build beyond my Cloud &amp; DevOps work.</p>
-      </div>
-      <div class="side-project-grid">
-        <article class="side-project-card" id="oneview">
-          <div class="side-project-header">
-            <img class="side-project-icon" src="assets/oneview-mark.svg" width="48" height="48" alt="" loading="lazy" decoding="async">
-            <div><p class="side-project-category">PERSONAL FINANCE</p><h3>OneView</h3></div>
-            <span class="side-project-tag">App &amp; web</span>
-          </div>
-          <p>Your investments, in one view. A personal portfolio tracker for stocks, mutual funds, and pensions, with on-device statement imports and private local storage.</p>
-          <div class="side-project-links"><a href="https://oneviewportfolio.com/" target="_blank" rel="noopener noreferrer">Explore OneView</a><span>Personal side project</span></div>
-        </article>
-        <article class="side-project-card" id="skipflow">
-          <div class="side-project-header">
-            <img class="side-project-icon" src="assets/skipflow-icon.svg" width="48" height="48" alt="" loading="lazy" decoding="async">
-            <div><p class="side-project-category">EVERYDAY AUTOMATION</p><h3>SkipFlow</h3></div>
-            <span class="side-project-tag">Android</span>
-          </div>
-          <p>Less tapping, keep watching. Automatically taps available Skip ad buttons in YouTube and YouTube Music, with optional volume control and floating pause / resume.</p>
-          <p class="side-project-note">Android 8.0+ · Requires Accessibility access.</p>
-          <div class="side-project-links"><a href="https://github.com/ahsan2000/SkipFlow/releases/latest" target="_blank" rel="noopener noreferrer">Download APK</a><a href="https://github.com/ahsan2000/SkipFlow" target="_blank" rel="noopener noreferrer">GitHub &amp; setup</a></div>
-        </article>
-      </div>
-
-      <aside class="github-callout" aria-labelledby="github-work-title">
-        <div class="github-callout-copy">
-          <p class="eyebrow">BEYOND THE PORTFOLIO</p>
-          <h3 id="github-work-title">Explore more of my work on GitHub.</h3>
-          <p>Go beyond the highlights. Browse my public repositories, explore the code, and follow what I’m building next.</p>
         </div>
-        <sakuga-button variant="secondary" class="sakuga-link" data-href="https://github.com/ahsan2000" data-target="_blank" data-rel="noopener noreferrer" aria-label="Explore Ahsan Nawaz’s work on GitHub (opens in a new tab)">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.09c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.63 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
-          Explore my GitHub <span aria-hidden="true">↗</span>
-        </sakuga-button>
-      </aside>
-    </section>
 
-    <section data-backdrop="SERVICES" class="section capabilities" id="capabilities" aria-labelledby="capabilities-title">
-      <div class="section-heading compact">
-        <p class="eyebrow">SERVICES</p>
-        <h2 id="capabilities-title">What I can offer.</h2>
-        <p>Cloud and DevOps are my core focus. I also build full-stack websites and KMP apps, and handle domains, DNS, hosting, and SSL—whether you need one part or the whole journey from scratch to launch.</p>
-      </div>
-      <div class="capability-grid services-grid">
-        <div><span>01</span><h3>Cloud &amp; Kubernetes setup</h3><p>Design and configure cloud environments, container platforms, networking, and access controls. Get a deployment-ready foundation with clear documentation.</p></div>
-        <div><span>02</span><h3>CI/CD &amp; release automation</h3><p>Build delivery pipelines with automated checks, deployments, and rollback steps. Make releases repeatable and easier to operate.</p></div>
-        <div><span>03</span><h3>Infrastructure as code</h3><p>Turn manual setup into reusable Terraform and Ansible configurations. Keep environments consistent and infrastructure changes easy to review.</p></div>
-        <div><span>04</span><h3>Monitoring &amp; production support</h3><p>Set up logs, dashboards, and alerts, and troubleshoot production issues. Spot problems sooner with practical runbooks for day-to-day operations.</p></div>
-        <div><span>05</span><h3>Full-stack website development</h3><p>Build a complete website with its frontend, backend, and database. Connect the pieces, deploy the application, and take it from an idea to a live product.</p></div>
-        <div><span>06</span><h3>Kotlin Multiplatform apps</h3><p>Build apps with Kotlin Multiplatform (KMP), including shared application logic and backend integration. Handle development, release preparation, and the infrastructure behind the app.</p></div>
-        <div><span>07</span><h3>Domains, DNS &amp; SSL</h3><p>Help with domain purchase and configuration, DNS records, and SSL certificates. Work with any domain registrar or hosting provider—including Namecheap, GoDaddy, and Hostinger—to connect your domain and enable HTTPS.</p></div>
-        <div><span>08</span><h3>Hosting &amp; launch</h3><p>Choose and configure hosting with any provider, connect your website or app, and verify the live setup. Get help with a fresh launch, a hosting migration, or ongoing maintenance.</p></div>
-      </div>
-      <div class="services-actions project-section-actions"><sakuga-button variant="secondary" class="sakuga-link" data-href="#contact-form">Discuss your project ↗</sakuga-button></div>
-    </section>
-
-    <section data-backdrop="AI & LLM" class="section ai-infrastructure" id="ai-infrastructure" aria-labelledby="ai-title">
-      <div class="section-heading compact">
-        <h2 id="ai-title">AI &amp; LLM infrastructure.</h2>
-        <p>AI applications need reliable platforms, secure access, monitoring, and cost control. I build and operate the infrastructure that keeps chatbots and model-serving workloads running.</p>
-      </div>
-      <div class="ai-layout">
-        <div class="ai-diagram">
-          <div class="ai-diagram-heading"><span>EXAMPLE / LLM APP IN PRODUCTION</span><sakuga-button variant="secondary" class="ai-motion-toggle" type="button" aria-pressed="false">Pause flow</sakuga-button></div>
-          <div class="ai-network-scroll" tabindex="0" role="region" aria-label="AI architecture diagram; scroll horizontally on small screens"><svg class="ai-network" viewBox="0 0 700 285" role="group" aria-label="Interactive example AI application architecture">
-<rect class="ai-security-zone" x="140" y="57" width="550" height="215" rx="14"/><text class="ai-zone-label" x="152" y="48">SECURITY · GUARDRAILS · DATA PRIVACY</text>
-<path class="ai-connection" d="M98 140H152"/>
-<path class="ai-connection" d="M258 140H320"/>
-<path class="ai-connection" d="M450 123H518"/>
-<path class="ai-connection" d="M385 180V212"/>
-<path class="ai-connection" d="M450 162C492 162 472 235 518 235"/>
-<circle class="ai-request-dot" r="4"><animateMotion dur="2.5s" path="M98 140H152" repeatCount="indefinite" begin="indefinite"/></circle>
-<circle class="ai-request-dot" r="4"><animateMotion dur="2.9s" path="M258 140H320" repeatCount="indefinite" begin="indefinite"/></circle>
-<circle class="ai-request-dot" r="4"><animateMotion dur="3.3s" path="M450 123H518" repeatCount="indefinite" begin="indefinite"/></circle>
-<circle class="ai-request-dot" r="4"><animateMotion dur="3.7s" path="M385 180V212" repeatCount="indefinite" begin="indefinite"/></circle>
-<circle class="ai-request-dot" r="4"><animateMotion dur="4.1s" path="M450 162C492 162 472 235 518 235" repeatCount="indefinite" begin="indefinite"/></circle>
-<g class="ai-network-node ai-node-users" role="button" tabindex="0" aria-label="Users: Chat interface" aria-pressed="false" data-ai-node="users"><rect x="18" y="116" width="80" height="48" rx="9"/><text class="ai-node-title" x="58.0" y="137">Users</text><text class="ai-node-sub" x="58.0" y="153">Chat interface</text></g>
-<g class="ai-network-node ai-node-gateway" role="button" tabindex="0" aria-label="API gateway: auth · rate limit" aria-pressed="false" data-ai-node="gateway"><rect x="152" y="116" width="106" height="48" rx="9"/><text class="ai-node-title" x="205.0" y="137">API gateway</text><text class="ai-node-sub" x="205.0" y="153">auth · rate limit</text></g>
-<g class="ai-network-node ai-node-kubernetes" role="button" tabindex="0" aria-label="Kubernetes: llm-app ×3" aria-pressed="false" data-ai-node="kubernetes"><rect x="320" y="85" width="130" height="95" rx="9"/><text class="ai-node-title" x="385.0" y="106">Kubernetes</text><rect class="ai-pod" x="334" y="116" width="102" height="24" rx="6"/><text class="ai-node-sub" x="385.0" y="132">llm-app ×3</text><rect class="ai-pod" x="334" y="146" width="102" height="24" rx="6"/><text class="ai-node-sub" x="385.0" y="162">rag-worker</text></g>
-<g class="ai-network-node ai-node-model" role="button" tabindex="0" aria-label="Model serving: GPU node pool" aria-pressed="false" data-ai-node="model"><rect x="518" y="92" width="162" height="58" rx="9"/><text class="ai-node-title" x="599.0" y="113">Model serving</text><text class="ai-node-sub" x="599.0" y="129">GPU node pool</text></g>
-<g class="ai-network-node ai-node-vector" role="button" tabindex="0" aria-label="Vector database: embeddings · context" aria-pressed="false" data-ai-node="vector"><rect x="320" y="212" width="130" height="48" rx="9"/><text class="ai-node-title" x="385.0" y="233">Vector database</text><text class="ai-node-sub" x="385.0" y="249">embeddings · context</text></g>
-<g class="ai-network-node ai-node-monitor" role="button" tabindex="0" aria-label="Monitoring: latency · tokens · cost" aria-pressed="false" data-ai-node="monitor"><rect x="518" y="210" width="162" height="50" rx="9"/><text class="ai-node-title" x="599.0" y="231">Monitoring</text><text class="ai-node-sub" x="599.0" y="247">latency · tokens · cost</text></g>
-</svg></div>
-          <p class="ai-node-detail" aria-live="polite">Select a node to explore its role in the platform.</p>
-          <p class="ai-diagram-note">Illustrative architecture. Ollama or Microsoft Foundry can provide model services; this is not DigiMate’s internal architecture.</p>
+        <div class="hero-status" aria-hidden="true">
+          <p class="hero-status-head"><span><i></i><i></i><i></i></span>production · main</p>
+          <p class="hero-status-line"><b class="hero-status-dot"></b><span class="hero-status-text">git push origin main</span></p>
+          <span class="hero-status-bar"><i></i></span>
         </div>
-        <div class="ai-services">
-          <article><span aria-hidden="true">01</span><div><h3>AI chatbots &amp; LLM apps</h3><p>Deploy and operate AI assistants with Kubernetes, automated releases, and practical scaling.</p></div></article>
-          <article><span aria-hidden="true">02</span><div><h3>Model-serving platforms</h3><p>Plan self-hosted model workloads with Ollama or cloud AI services with Microsoft Foundry, including resource and GPU requirements.</p></div></article>
-          <article><span aria-hidden="true">03</span><div><h3>Retrieval &amp; data infrastructure</h3><p>Set up the infrastructure for retrieval pipelines, application data, and securely managed context.</p></div></article>
-          <article><span aria-hidden="true">04</span><div><h3>Monitoring &amp; cost control</h3><p>Track application health, latency, resource usage, and spending with actionable dashboards and alerts.</p></div></article>
-          <article><span aria-hidden="true">05</span><div><h3>Security &amp; reliable operations</h3><p>Configure access controls, secrets, networking, and logs for production AI workloads.</p></div></article>
+
+        <div class="manifesto" aria-label="About my work">
+          <p class="manifesto-kicker">The short version</p>
+          <p class="manifesto-text" data-words>Most products don’t break in the code. They break between the commit and the customer — in the pipeline, the cluster, the alert nobody saw. <em>That’s where I work.</em> I take ideas to production, and I keep production calm.</p>
         </div>
       </div>
-      <div class="ai-experience"><span class="ai-status">PRODUCTION EXPERIENCE</span><p>I designed and deployed the infrastructure for <strong>AL Habib DigiMate</strong>, the bank’s live AI chatbot: Azure AKS, VMs, App Service, MongoDB, Redis, logging, and private networking. My work also included RAG setup and model configuration in Microsoft Foundry, with Ollama experience on the project.</p><a href="#digimate">Explore my DigiMate work ↗</a></div>
-      <div class="services-actions ai-section-actions"><sakuga-button variant="secondary" class="sakuga-link" data-href="#contact-form">Discuss your AI platform ↗</sakuga-button></div>
     </section>
 
-    <section data-backdrop="LET’S PLAN" class="section consulting" id="consulting" aria-labelledby="consulting-title">
-      <div class="section-heading compact"><p class="eyebrow">CONSULTING &amp; REVIEWS</p><h2 id="consulting-title">A clear plan before the next infrastructure change.</h2><p>Bring an existing stack, a recurring production problem, or a new platform idea. I help you decide what to change, why it matters, and how to deliver it.</p></div>
-      <div class="capability-grid services-grid">
-        <div><span>01</span><h3>Architecture &amp; cloud choices</h3><p>Review major cloud providers—including AWS, Azure, GCP, and DigitalOcean—against your workloads, team, and budget. Get practical recommendations for networking, access, and deployment.</p></div>
-        <div><span>02</span><h3>Kubernetes readiness</h3><p>Assess whether Kubernetes fits your needs, or review an existing cluster for resource use, availability, storage, and operational complexity.</p></div>
-        <div><span>03</span><h3>Cost &amp; reliability review</h3><p>Identify resource waste, bottlenecks, and single points of failure. Prioritize improvements to performance, recovery, and production stability.</p></div>
-        <div><span>04</span><h3>Release &amp; security review</h3><p>Review manual deployment steps, quality checks, rollback paths, and access controls. Get a plan for repeatable delivery with fewer operational risks.</p></div>
+    <!-- ============ SCENE 2 · IMPACT NUMBERS (pinned) ============ -->
+    <section class="scene scene-impact" id="impact" data-scene="impact" data-chapter="Impact" aria-labelledby="impact-title">
+      <div class="pin">
+        <h2 id="impact-title" class="visually-hidden">Production experience in numbers</h2>
+        <p class="impact-kicker">In production, not in theory</p>
+        <div class="impact-stage">
+          <ol class="impact-list">
+            <li class="impact-item"><p class="impact-num" data-count="4" data-suffix="+">4+</p><div><h3>Years in production DevOps</h3><p>From automation engineer to owning architecture, delivery, and reliability for a bank.</p></div></li>
+            <li class="impact-item"><p class="impact-num" data-count="150" data-suffix="+">150+</p><div><h3>Kubernetes nodes operated</h3><p>Core Kubernetes infrastructure for Bank AL Habib, with EFK logging, Grafana, and Ansible.</p></div></li>
+            <li class="impact-item"><p class="impact-num" data-count="2" data-suffix="M+">2M+</p><div><h3>Bank customers on the platforms</h3><p>Digital banking backend, disaster-recovery cluster, and failover testing for a bank serving over two million customers.</p></div></li>
+            <li class="impact-item"><p class="impact-num" data-count="4" data-suffix="">4</p><div><h3>Platforms run in production</h3><p>AWS, Azure, Google Cloud, and self-managed RKE2 — one toolchain across all of them.</p></div></li>
+          </ol>
+        </div>
+        <div class="impact-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="consultation-invite"><div><p class="eyebrow">START WITH A CONVERSATION</p><h3>A free 30-minute introductory call.</h3><p>We’ll discuss your goal, current stack, and biggest challenge. After reviewing the scope, I’ll outline recommended next steps and a proposal for the work.</p></div><sakuga-button variant="secondary" class="sakuga-link" data-href="#contact-form">Request a consultation ↗</sakuga-button></div>
     </section>
 
-    <section data-backdrop="THE PROCESS" class="section approach" id="approach" aria-labelledby="approach-title">
-      <div>
-        <p class="eyebrow">HOW I WORK</p>
-        <h2 id="approach-title">Clear scope. Tested changes. Usable handover.</h2>
+    <!-- ============ SCENE 3 · WORK (horizontal pinned reel) ============ -->
+    <section class="scene scene-work" id="work" data-scene="work" data-chapter="Work" aria-labelledby="work-title">
+      <div class="pin">
+        <div class="work-track">
+          <div class="work-intro">
+            <p class="eyebrow">Selected work · 2022 — now</p>
+            <h2 id="work-title" data-split>Built to ship.<br><span>Made to last.</span></h2>
+            <p>Banking, AI services, and product platforms. Each summary describes my own contribution; internal architecture and confidential details stay private.</p>
+            <p class="work-hint" aria-hidden="true">Keep scrolling <span>→</span></p>
+          </div>
+
+          <article class="work-card" id="bank-digital">
+            <figure class="work-media" data-cursor="View"><img src="assets/bank-al-habib-digital-horizontal.webp" srcset="assets/bank-al-habib-digital-horizontal-640.webp 640w, assets/bank-al-habib-digital-horizontal.webp 1280w" sizes="(max-width: 900px) 92vw, 60vw" width="1280" height="640" alt="AL Habib Digital banking app on two phones" loading="lazy" decoding="async"></figure>
+            <div class="work-body">
+              <p class="work-meta"><span>01</span>Banking · On-prem RKE2 · Employment contribution</p>
+              <h3>Bank AL Habib Digital</h3>
+              <dl>
+                <div><dt>Challenge</dt><dd>Backend architecture and recovery readiness for digital banking at a bank serving 2 million+ customers.</dd></div>
+                <div><dt>My work</dt><dd>Designed the Kubernetes microservices backend with ELK logging and RabbitMQ messaging. Implemented a secondary cluster and database replication, plus Prometheus/Grafana dashboards, alerts, and notifications.</dd></div>
+                <div><dt>Outcome</dt><dd>Validated application connectivity, login, and transaction flows during DR failover testing; enabled proactive backend monitoring.</dd></div>
+              </dl>
+              <a class="link-arrow" href="https://www.bankalhabib.com/alhabib-digital" target="_blank" rel="noopener noreferrer">Public platform <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="work-card" id="digimate">
+            <figure class="work-media" data-cursor="View"><img src="assets/digimate-horizontal.webp" srcset="assets/digimate-horizontal-640.webp 640w, assets/digimate-horizontal.webp 1280w" sizes="(max-width: 900px) 92vw, 60vw" width="1280" height="640" alt="AL Habib DigiMate AI assistant welcome screen" loading="lazy" decoding="async"></figure>
+            <div class="work-body">
+              <p class="work-meta"><span>02</span>AI services · Azure AKS · Employment contribution</p>
+              <h3>Bank AL Habib DigiMate</h3>
+              <dl>
+                <div><dt>Challenge</dt><dd>Reliable infrastructure and repeatable delivery for a customer-facing AI assistant.</dd></div>
+                <div><dt>My work</dt><dd>Designed and deployed AKS, VMs, App Service, MongoDB clusters, Redis, Log Analytics, and private networking. Set up RAG and Microsoft Foundry model configuration, and worked with Ollama.</dd></div>
+                <div><dt>Outcome</dt><dd>DigiMate is live. Isolated the banking and chatbot backends and configured HTTPS/TLS.</dd></div>
+              </dl>
+              <a class="link-arrow" href="https://www.bankalhabib.com/" target="_blank" rel="noopener noreferrer">Public platform <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="work-card" id="tekrevol">
+            <figure class="work-media" data-cursor="View"><img src="assets/tekrevol-horizontal.webp" srcset="assets/tekrevol-horizontal-640.webp 640w, assets/tekrevol-horizontal.webp 1280w" sizes="(max-width: 900px) 92vw, 60vw" width="1280" height="640" alt="TekRevol logo on a slate background" loading="lazy" decoding="async"></figure>
+            <div class="work-body">
+              <p class="work-meta"><span>03</span>Technology services · AWS · Employment contribution</p>
+              <h3>TekRevol</h3>
+              <dl>
+                <div><dt>Challenge</dt><dd>Manual delivery across mobile, web, and backend workloads made releases harder to repeat.</dd></div>
+                <div><dt>My work</dt><dd>Provisioned client AWS infrastructure with Terraform. Automated website releases through Jenkins, S3, and Ansible on EC2; scripted SonarQube and Trivy checks to block staging deployments when vulnerabilities were flagged.</dd></div>
+                <div><dt>Outcome</dt><dd>Replaced manual website deployments with an automated release workflow. Automated nightly MongoDB/PostgreSQL backups to S3 and validated database restores.</dd></div>
+              </dl>
+              <a class="link-arrow" href="https://www.tekrevol.com/" target="_blank" rel="noopener noreferrer">Public platform <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="work-card" id="rise-up-kings">
+            <figure class="work-media" data-cursor="View"><img src="assets/rise-up-kings-horizontal.webp" srcset="assets/rise-up-kings-horizontal-640.webp 640w, assets/rise-up-kings-horizontal.webp 1280w" sizes="(max-width: 900px) 92vw, 60vw" width="1280" height="640" alt="Rise Up Kings splash screen on a phone" loading="lazy" decoding="async"></figure>
+            <div class="work-body">
+              <p class="work-meta"><span>04</span>Membership platform · AWS · Employment contribution</p>
+              <h3>Rise Up Kings</h3>
+              <dl>
+                <div><dt>Challenge</dt><dd>Production changes and urgent hotfixes needed to reach customers without interrupting service.</dd></div>
+                <div><dt>My work</dt><dd>Automated AWS production deployment through Bitbucket CI/CD.</dd></div>
+                <div><dt>Outcome</dt><dd>Automated production release and hotfix delivery through a repeatable pipeline.</dd></div>
+              </dl>
+              <a class="link-arrow" href="https://www.riseupkings.com/" target="_blank" rel="noopener noreferrer">Public platform <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <div class="work-outro">
+            <p class="eyebrow">Your project could be next</p>
+            <h3>Need a release pipeline, a cluster, or a calm on-call?</h3>
+            <button class="btn btn-primary magnetic" type="button" data-open-brief>Tell me about it <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="work-progress" aria-hidden="true"><i></i></div>
       </div>
-      <ol>
-        <li><span>01</span><div><strong>Understand</strong><p>Discuss your goal, current stack, constraints, and timeline. Agree on scope, deliverables, and pricing before implementation.</p></div></li>
-        <li><span>02</span><div><strong>Deliver</strong><p>Implement the agreed change with least-privilege access and visible checkpoints.</p></div></li>
-        <li><span>03</span><div><strong>Verify</strong><p>Check deployments, monitoring, and recovery steps against the agreed scope. Hand over documentation and runbooks your team can use.</p></div></li>
+    </section>
+
+    <!-- ============ SCENE 4 · SERVICES (stacking cards, light theme) ============ -->
+    <section class="section services" id="services" data-theme="paper" data-chapter="Services" aria-labelledby="services-title">
+      <div class="services-head">
+        <p class="eyebrow">Services</p>
+        <h2 id="services-title" data-split>One engineer.<br>Idea to live to reliable.</h2>
+        <p>Cloud and DevOps are my core focus. I also build full-stack websites and Kotlin Multiplatform apps, and handle domains, hosting, and SSL — one part, or the whole journey from scratch to launch.</p>
+      </div>
+
+      <div class="stack">
+        <article class="stack-card" style="--i:0">
+          <div class="stack-card-top"><span class="stack-num">01</span><img src="assets/tools/kubernetes.svg" width="44" height="44" alt=""></div>
+          <h3>Cloud, Kubernetes &amp; infrastructure as code</h3>
+          <p>Design and configure cloud environments, container platforms, networking, and access controls — written as reusable Terraform and Ansible so every environment matches and every change is reviewable.</p>
+          <ul><li>AWS · Azure · GCP · DigitalOcean</li><li>EKS · AKS · GKE · RKE2</li><li>Terraform · Ansible · CDK</li><li>Clear documentation</li></ul>
+          <button class="stack-ask" type="button" data-open-brief="Cloud & Kubernetes">Ask about cloud setup <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="stack-card" style="--i:1">
+          <div class="stack-card-top"><span class="stack-num">02</span><img src="assets/tools/githubactions.svg" width="44" height="44" alt=""></div>
+          <h3>CI/CD &amp; release automation</h3>
+          <p>Delivery pipelines with automated checks, security gates, deployments, and rollback steps. Releases become repeatable, boring, and easy to operate.</p>
+          <ul><li>GitHub Actions · GitLab CI · Jenkins</li><li>Argo CD · Helm</li><li>SonarQube · Trivy gates</li><li>Rollback paths</li></ul>
+          <button class="stack-ask" type="button" data-open-brief="CI/CD">Ask about pipelines <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="stack-card" style="--i:2">
+          <div class="stack-card-top"><span class="stack-num">03</span><img src="assets/tools/grafana.svg" width="44" height="44" alt=""></div>
+          <h3>Monitoring, DR &amp; production support</h3>
+          <p>Logs, dashboards, alerts, and runbooks that surface problems before customers do — plus backups, restores, and disaster-recovery setups that are actually tested.</p>
+          <ul><li>Prometheus · Grafana</li><li>EFK / ELK · Sentry · Datadog</li><li>Backup &amp; restore drills</li><li>Failover testing</li></ul>
+          <button class="stack-ask" type="button" data-open-brief="Monitoring & support">Ask about reliability <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="stack-card" style="--i:3">
+          <div class="stack-card-top"><span class="stack-num">04</span><img src="assets/tools/ollama.png" width="44" height="44" alt=""></div>
+          <h3>AI &amp; LLM infrastructure</h3>
+          <p>The platform behind chatbots and model-serving workloads: Kubernetes, secure access, retrieval data, monitoring, and cost control. I built the infrastructure for a bank’s live AI assistant.</p>
+          <ul><li>Microsoft Foundry · Ollama</li><li>RAG &amp; vector data</li><li>GPU &amp; resource planning</li><li>Latency · token · cost tracking</li></ul>
+          <button class="stack-ask" type="button" data-open-brief="AI infrastructure">Ask about AI platforms <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="stack-card" style="--i:4">
+          <div class="stack-card-top"><span class="stack-num">05</span><img src="assets/tools/kotlin.svg" width="44" height="44" alt=""></div>
+          <h3>Websites &amp; Kotlin Multiplatform apps</h3>
+          <p>Complete products: frontend, backend, and database for websites, and KMP apps with shared logic and backend integration — built, deployed, and launched.</p>
+          <ul><li>Full-stack websites</li><li>Kotlin Multiplatform · Android</li><li>Backend integration</li><li>Release preparation</li></ul>
+          <button class="stack-ask" type="button" data-open-brief="Website or app">Ask about a build <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="stack-card" style="--i:5">
+          <div class="stack-card-top"><span class="stack-num">06</span><img src="assets/tools/letsencrypt.svg" width="44" height="44" alt=""></div>
+          <h3>Domains, DNS, hosting &amp; launch</h3>
+          <p>Domain purchase and DNS, SSL certificates, hosting setup, and migrations with any registrar or provider — Namecheap, GoDaddy, Hostinger, or your own. Fresh launch or ongoing maintenance.</p>
+          <ul><li>DNS records</li><li>HTTPS certificates</li><li>Hosting migrations</li><li>Launch checks</li></ul>
+          <button class="stack-ask" type="button" data-open-brief="Domain & hosting">Ask about launching <span aria-hidden="true">→</span></button>
+        </article>
+        <article class="stack-card stack-card-accent" style="--i:6">
+          <div class="stack-card-top"><span class="stack-num">07</span><span class="stack-free">Free 30-min call</span></div>
+          <h3>Consulting &amp; reviews</h3>
+          <p>Bring an existing stack, a recurring production problem, or a new idea. I review architecture, Kubernetes readiness, cost, reliability, and release safety — and give you a clear plan before the next change.</p>
+          <ul><li>Cloud provider choices</li><li>Kubernetes readiness</li><li>Cost &amp; reliability review</li><li>Release &amp; security review</li></ul>
+          <button class="stack-ask" type="button" data-open-brief="Consultation">Book the intro call <span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 5 · PIPELINE (pinned, path draws with scroll) ============ -->
+    <section class="scene scene-pipeline" id="pipeline" data-scene="pipeline" data-chapter="Process" aria-labelledby="pipeline-title">
+      <div class="pin">
+        <div class="pipe-head">
+          <p class="eyebrow">How your idea reaches production</p>
+          <h2 id="pipeline-title">Watch it ship.</h2>
+        </div>
+        <div class="pipe-board">
+          <svg class="pipe-svg" aria-hidden="true"><path class="pipe-track"/><path class="pipe-fill"/></svg>
+          <span class="pipe-commit" aria-hidden="true"></span>
+          <ol class="pipe-nodes">
+            <li class="pipe-node" data-desc="Define the goal, release boundaries, and a practical delivery plan. We agree on scope and pricing before any work starts."><b>01</b><strong>Idea &amp; scope</strong><span>Requirements · architecture</span></li>
+            <li class="pipe-node" data-desc="Application code and infrastructure changes are reviewed before they merge."><b>02</b><strong>Source control</strong><span>Git · GitHub · GitLab</span></li>
+            <li class="pipe-node" data-desc="Every change runs automated builds, tests, and quality gates."><b>03</b><strong>Build &amp; test</strong><span>Jenkins · Actions · SonarQube</span></li>
+            <li class="pipe-node" data-desc="Versioned container images are scanned and published as release artifacts."><b>04</b><strong>Package</strong><span>Docker · Harbor · Trivy</span></li>
+            <li class="pipe-node" data-desc="Repeatable cloud environments are created with infrastructure as code."><b>05</b><strong>Provision</strong><span>Terraform · Ansible · CDK</span></li>
+            <li class="pipe-node" data-desc="Workloads roll out to AKS, EKS, GKE, or RKE2 — always with a rollback plan."><b>06</b><strong>Deploy</strong><span>Argo CD · Helm · Kubernetes</span></li>
+            <li class="pipe-node" data-desc="Traffic is served by resilient infrastructure, with HTTPS, storage, and backups in place."><b>07</b><strong>Production</strong><span>AWS · Azure · GCP · Nginx</span></li>
+            <li class="pipe-node" data-desc="Metrics, logs, and alerts guide the next improvement. You get documentation and runbooks your team can use."><b>08</b><strong>Observe &amp; hand over</strong><span>Prometheus · Grafana · runbooks</span></li>
+          </ol>
+        </div>
+        <div class="pipe-console" aria-live="polite">
+          <p class="pipe-console-line"><span class="pipe-prompt">$</span> <span class="pipe-stage">deploy --stage idea</span></p>
+          <p class="pipe-desc">Define the goal, release boundaries, and a practical delivery plan.</p>
+          <p class="pipe-done"><span aria-hidden="true">✓</span> Live in production. Documented. Handed over.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 6 · PLATFORMS + STACK ============ -->
+    <section class="section platforms" id="platforms" data-chapter="Platforms" aria-labelledby="platforms-title">
+      <div class="section-head">
+        <p class="eyebrow">Multi-cloud footprint</p>
+        <h2 id="platforms-title" data-split>Where I’ve run production.</h2>
+        <p>The managed Kubernetes services of all three major clouds, plus self-managed clusters — all delivered with the same toolchain.</p>
+      </div>
+      <ul class="cloud-grid">
+        <li class="cloud-card" data-reveal>
+          <div class="cloud-head"><img src="assets/tools/amazonwebservices.svg" width="40" height="40" alt="" loading="lazy"><h3>AWS</h3><span>EKS · EC2 · S3</span></div>
+          <ul><li><strong>TrioTech Systems</strong>Client EKS cluster; provisioning with CDK and CloudFormation</li><li><a href="#tekrevol"><strong>TekRevol</strong></a>Terraform infrastructure; Jenkins, S3 and Ansible releases; S3 backups</li><li><a href="#rise-up-kings"><strong>Rise Up Kings</strong></a>Production deployment through Bitbucket CI/CD</li></ul>
+        </li>
+        <li class="cloud-card" data-reveal>
+          <div class="cloud-head"><img src="assets/tools/azure.svg" width="40" height="40" alt="" loading="lazy"><h3>Azure</h3><span>AKS · App Service · Foundry</span></div>
+          <ul><li><a href="#digimate"><strong>Bank AL Habib DigiMate</strong></a>AKS, VMs, App Service, MongoDB, Redis and private networking for a live AI assistant</li><li><strong>Observability</strong>Log Analytics and HTTPS/TLS for isolated banking and chatbot backends</li></ul>
+        </li>
+        <li class="cloud-card" data-reveal>
+          <div class="cloud-head"><img src="assets/tools/googlecloud.svg" width="40" height="40" alt="" loading="lazy"><h3>Google Cloud</h3><span>GKE</span></div>
+          <ul><li><strong>Freelance project</strong>Microservices staging environment on an existing GKE cluster</li><li><strong>Networking</strong>DNS, ingress and frontend-to-backend connectivity</li></ul>
+        </li>
+        <li class="cloud-card" data-reveal>
+          <div class="cloud-head"><img src="assets/tools/kubernetes.svg" width="40" height="40" alt="" loading="lazy"><h3>Self-managed</h3><span>Kubernetes · RKE2 · Swarm</span></div>
+          <ul><li><a href="#bank-digital"><strong>Bank AL Habib Digital</strong></a>On-prem RKE2 cluster of 35+ nodes; secondary cluster and database replication for DR</li><li><strong>Teresol</strong>Core Kubernetes spanning 150+ nodes for Bank AL Habib</li><li><strong>Operations</strong>EFK logging, Grafana, Ansible, Docker Swarm and Longhorn storage</li></ul>
+        </li>
+      </ul>
+
+      <div class="marquee" aria-label="Tools I work with">
+        <div class="marquee-row" data-dir="1">
+          <div class="marquee-track">
+            <span><img src="assets/tools/kubernetes.svg" alt="" loading="lazy">Kubernetes</span><span><img src="assets/tools/terraform.svg" alt="" loading="lazy">Terraform</span><span><img src="assets/tools/docker.svg" alt="" loading="lazy">Docker</span><span><img src="assets/tools/helm.svg" alt="" loading="lazy">Helm</span><span><img src="assets/tools/argocd.svg" alt="" loading="lazy">Argo CD</span><span><img src="assets/tools/ansible.svg" alt="" loading="lazy">Ansible</span><span><img src="assets/tools/githubactions.svg" alt="" loading="lazy">GitHub Actions</span><span><img src="assets/tools/gitlab.svg" alt="" loading="lazy">GitLab CI</span><span><img src="assets/tools/jenkins.svg" alt="" loading="lazy">Jenkins</span><span><img src="assets/tools/bitbucket.svg" alt="" loading="lazy">Bitbucket</span><span><img src="assets/tools/harbor.svg" alt="" loading="lazy">Harbor</span><span><img src="assets/tools/longhorn.svg" alt="" loading="lazy">Longhorn</span><span><img src="assets/tools/sonarqube.svg" alt="" loading="lazy">SonarQube</span><span><img src="assets/tools/trivy.svg" alt="" loading="lazy">Trivy</span>
+          </div>
+        </div>
+        <div class="marquee-row" data-dir="-1">
+          <div class="marquee-track">
+            <span><img src="assets/tools/prometheus.svg" alt="" loading="lazy">Prometheus</span><span><img src="assets/tools/grafana.svg" alt="" loading="lazy">Grafana</span><span><img src="assets/tools/elasticsearch.svg" alt="" loading="lazy">EFK</span><span><img src="assets/tools/datadog.svg" alt="" loading="lazy">Datadog</span><span><img src="assets/tools/sentry.svg" alt="" loading="lazy">Sentry</span><span><img src="assets/tools/postgresql.svg" alt="" loading="lazy">PostgreSQL</span><span><img src="assets/tools/mongodb.svg" alt="" loading="lazy">MongoDB</span><span><img src="assets/tools/mysql.svg" alt="" loading="lazy">MySQL</span><span><img src="assets/tools/redis.svg" alt="" loading="lazy">Redis</span><span><img src="assets/tools/apachekafka.svg" alt="" loading="lazy">Kafka</span><span><img src="assets/tools/rabbitmq.svg" alt="" loading="lazy">RabbitMQ</span><span><img src="assets/tools/nginx.svg" alt="" loading="lazy">Nginx</span><span><img src="assets/tools/linux.svg" alt="" loading="lazy">Linux</span><span><img src="assets/tools/python.svg" alt="" loading="lazy">Python</span><span><img src="assets/tools/kotlin.svg" alt="" loading="lazy">Kotlin</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCENE 7 · EXPERIENCE ============ -->
+    <section class="section experience" id="experience" data-chapter="Experience" aria-labelledby="experience-title">
+      <div class="section-head">
+        <p class="eyebrow">Experience</p>
+        <h2 id="experience-title" data-split>4+ years across production cloud platforms.</h2>
+        <p>From infrastructure automation to owning architecture, reliability, delivery, and production operations.</p>
+      </div>
+      <ol class="xp">
+        <li class="xp-row" data-reveal><span class="xp-year">2025 — Now</span><div class="xp-role"><h3>DevOps Engineer</h3><strong>Bank AL Habib Limited</strong></div><p>Designed digital banking and live DigiMate infrastructure; implemented tested DR, observability, Helm platform components, and GitLab/Argo CD delivery in staging.</p></li>
+        <li class="xp-row" data-reveal><span class="xp-year">2024 — 2025</span><div class="xp-role"><h3>DevOps Engineer</h3><strong>TekRevol</strong></div><p>Provisioned AWS infrastructure with Terraform; automated releases, security gates, database backups and restores, and mentored colleagues.</p></li>
+        <li class="xp-row" data-reveal><span class="xp-year">2023 — 2024</span><div class="xp-role"><h3>DevOps Engineer</h3><strong>Teresol</strong></div><p>Managed core Kubernetes infrastructure spanning 150+ nodes as a vendor supporting Bank AL Habib, with EFK, Grafana, Ansible, and Docker Swarm.</p></li>
+        <li class="xp-row" data-reveal><span class="xp-year">2023</span><div class="xp-role"><h3>DevOps Engineer</h3><strong>Q-Solutions</strong></div><p>Built Jenkins/Ansible delivery pipelines, managed AWS and Linux/Windows workloads, and wrote Python build notifications for Discord.</p></li>
+        <li class="xp-row" data-reveal><span class="xp-year">2022 — 2023</span><div class="xp-role"><h3>Automation Engineer</h3><strong>TrioTech Systems</strong></div><p>Managed a client EKS cluster and automated AWS provisioning and delivery with Jenkins, CDK, CloudFormation, and Python.</p></li>
       </ol>
+      <p class="xp-note">Freelance GKE project: deployed a microservices staging environment on an existing cluster, configuring DNS, ingress, and frontend-to-backend connectivity.</p>
+      <a class="btn btn-ghost magnetic" href="assets/Ahsan-Nawaz-DevOps-Resume.pdf?v=20261024" target="_blank" rel="noopener noreferrer">Download résumé <span aria-hidden="true">↓</span></a>
     </section>
 
-    <section data-backdrop="EXPERIENCE" class="section experience" id="experience" aria-labelledby="experience-title">
-      <div class="section-heading compact">
-        <p class="eyebrow">PROFESSIONAL EXPERIENCE</p>
-        <h2 id="experience-title">4+ years across production cloud platforms.</h2>
-        <p>A progression from infrastructure automation to owning architecture, reliability, delivery, and production operations.</p>
+    <!-- ============ SCENE 8 · AFTER HOURS ============ -->
+    <section class="section after-hours" id="side-projects" data-chapter="After hours" aria-labelledby="side-title">
+      <div class="section-head">
+        <p class="eyebrow">Side projects · Personal ideas</p>
+        <h2 id="side-title" data-split>Built after hours.</h2>
+        <p>Curiosity, a real-world problem, and something of my own — built, launched, and owned end to end.</p>
       </div>
-      <ol class="experience-list">
-        <li><span>2025 - Present</span><div><h3>DevOps Engineer</h3><strong>Bank AL Habib Limited</strong><p>Designed digital banking and live DigiMate infrastructure; implemented tested DR, observability, Helm platform components, and GitLab/Argo CD delivery in staging.</p></div></li>
-        <li><span>2024 - 2025</span><div><h3>DevOps Engineer</h3><strong>TekRevol</strong><p>Provisioned AWS infrastructure with Terraform; automated releases, security gates, database backups and restores, and mentored colleagues.</p></div></li>
-        <li><span>2023 - 2024</span><div><h3>DevOps Engineer</h3><strong>Teresol</strong><p>Managed core Kubernetes infrastructure spanning 150+ nodes as a vendor supporting Bank AL Habib, with EFK, Grafana, Ansible, and Docker Swarm.</p></div></li>
-        <li><span>2023</span><div><h3>DevOps Engineer</h3><strong>Q-Solutions</strong><p>Built Jenkins/Ansible delivery pipelines, managed AWS and Linux/Windows workloads, and wrote Python build notifications for Discord.</p></div></li>
-        <li><span>2022 - 2023</span><div><h3>Automation Engineer</h3><strong>TrioTech Systems</strong><p>Managed a client EKS cluster and automated AWS provisioning and delivery with Jenkins, CDK, CloudFormation, and Python.</p></div></li>
-      </ol>
-      <p class="section-note">Freelance GKE project: deployed a microservices staging environment on an existing cluster, configuring DNS, ingress, and frontend-to-backend connectivity.</p>
+      <div class="side-grid">
+        <article class="side-card" id="oneview" data-reveal data-tilt>
+          <img class="side-icon" src="assets/oneview-mark.svg" width="56" height="56" alt="" loading="lazy">
+          <p class="side-tag">Personal finance · App &amp; web</p>
+          <h3>OneView</h3>
+          <p>Your investments, in one view. A personal portfolio tracker for stocks, mutual funds, and pensions, with on-device statement imports and private local storage. I built the app and website, and handled the domain, hosting, DNS, SSL, and launch.</p>
+          <a class="link-arrow" href="https://oneviewportfolio.com/" target="_blank" rel="noopener noreferrer">Explore OneView <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="side-card" id="skipflow" data-reveal data-tilt>
+          <img class="side-icon" src="assets/skipflow-icon.svg" width="56" height="56" alt="" loading="lazy">
+          <p class="side-tag">Everyday automation · Android</p>
+          <h3>SkipFlow</h3>
+          <p>Less tapping, keep watching. Automatically taps available Skip ad buttons in YouTube and YouTube Music, with optional volume control and floating pause / resume. Android 8.0+, requires Accessibility access.</p>
+          <div class="side-links"><a class="link-arrow" href="https://github.com/ahsan2000/SkipFlow/releases/latest" target="_blank" rel="noopener noreferrer">Download APK <span aria-hidden="true">↗</span></a><a class="link-arrow" href="https://github.com/ahsan2000/SkipFlow" target="_blank" rel="noopener noreferrer">GitHub &amp; setup <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="side-card side-video" id="video-cv" data-reveal>
+          <p class="side-tag">Portfolio overview · Video</p>
+          <h3>Prefer to watch?</h3>
+          <button class="video-facade" type="button" data-video="zOjXJfv1N1g" data-cursor="Play" aria-label="Play the portfolio overview video">
+            <img src="https://i.ytimg.com/vi/zOjXJfv1N1g/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+          <a class="link-arrow" href="https://www.youtube.com/watch?v=zOjXJfv1N1g" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <a class="github-band magnetic-soft" href="https://github.com/ahsan2000" target="_blank" rel="noopener noreferrer" data-cursor="Open">
+        <span>More on GitHub</span><span aria-hidden="true">github.com/ahsan2000 ↗</span>
+      </a>
     </section>
 
-    <section data-backdrop="MULTI-CLOUD" class="section cloud-footprint" id="multi-cloud" aria-labelledby="multi-cloud-title">
-      <div class="section-heading compact">
-        <p class="eyebrow">MULTI-CLOUD FOOTPRINT / 4 PLATFORMS</p>
-        <h2 id="multi-cloud-title">Where I’ve run production.</h2>
-        <p>The managed Kubernetes services of all three major clouds, plus self-managed clusters, all delivered with the same toolchain.</p>
-      </div>
-      <div class="cloud-map">
-        <ul class="cloud-grid" aria-label="Cloud platforms and the work delivered on each">
-          <li class="cloud-card" style="--cloud:0">
-            <div class="cloud-card-head"><img src="assets/tools/amazonwebservices.svg" width="36" height="36" alt="" loading="lazy"><div><h3>AWS</h3><span class="cloud-status"><i aria-hidden="true"></i>EKS · EC2 · S3</span></div></div>
-            <ul class="cloud-work">
-              <li><strong>TrioTech Systems</strong>Client EKS cluster; provisioning with CDK and CloudFormation</li>
-              <li><a href="#tekrevol"><strong>TekRevol</strong></a>Terraform infrastructure; Jenkins, S3 and Ansible releases; S3 backups</li>
-              <li><a href="#rise-up-kings"><strong>Rise Up Kings</strong></a>Production deployment through Bitbucket CI/CD</li>
-            </ul>
-          </li>
-          <li class="cloud-card" style="--cloud:1">
-            <div class="cloud-card-head"><img src="assets/tools/azure.svg" width="36" height="36" alt="" loading="lazy"><div><h3>Azure</h3><span class="cloud-status"><i aria-hidden="true"></i>AKS · App Service · Foundry</span></div></div>
-            <ul class="cloud-work">
-              <li><a href="#digimate"><strong>Bank AL Habib DigiMate</strong></a>AKS, VMs, App Service, MongoDB, Redis and private networking for a live AI assistant</li>
-              <li><strong>Observability</strong>Log Analytics and HTTPS/TLS for isolated banking and chatbot backends</li>
-            </ul>
-          </li>
-          <li class="cloud-card" style="--cloud:2">
-            <div class="cloud-card-head"><img src="assets/tools/googlecloud.svg" width="36" height="36" alt="" loading="lazy"><div><h3>Google Cloud</h3><span class="cloud-status"><i aria-hidden="true"></i>GKE</span></div></div>
-            <ul class="cloud-work">
-              <li><strong>Freelance project</strong>Microservices staging environment on an existing GKE cluster</li>
-              <li><strong>Networking</strong>DNS, ingress and frontend-to-backend connectivity</li>
-            </ul>
-          </li>
-          <li class="cloud-card" style="--cloud:3">
-            <div class="cloud-card-head"><img src="assets/tools/kubernetes.svg" width="36" height="36" alt="" loading="lazy"><div><h3>Self-managed</h3><span class="cloud-status"><i aria-hidden="true"></i>Kubernetes · RKE2 · Swarm</span></div></div>
-            <ul class="cloud-work">
-              <li><a href="#bank-digital"><strong>Bank AL Habib Digital</strong></a>On-prem RKE2 cluster of 35+ nodes; secondary cluster and database replication for DR</li>
-              <li><strong>Teresol</strong>Core Kubernetes spanning 150+ nodes for Bank AL Habib</li>
-              <li><strong>Operations</strong>EFK logging, Grafana, Ansible, Docker Swarm and Longhorn storage</li>
-            </ul>
-          </li>
-        </ul>
-        <div class="cloud-toolchain">
-          <span>ONE TOOLCHAIN ACROSS EVERY PLATFORM</span>
-          <p><b>Terraform</b><b>Ansible</b><b>Helm</b><b>Argo CD</b><b>GitLab CI</b><b>Jenkins</b><b>Prometheus</b><b>Grafana</b></p>
+    <!-- ============ SCENE 9 · CONTACT ============ -->
+    <section class="section contact" id="contact" data-chapter="Contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="contact-giant" aria-label="Let’s talk."><span aria-hidden="true" data-letters>Let’s talk.</span></h2>
+      <div class="contact-grid">
+        <div class="contact-side">
+          <p class="contact-lede">Tell me what you’re building, launching, or fixing. You’ll speak directly with the engineer doing the work.</p>
+          <ol class="contact-steps">
+            <li><b>01</b><span><strong>You send a short brief</strong>Goal, current stack, timeline — a few lines is enough.</span></li>
+            <li><b>02</b><span><strong>I reply by email</strong>To understand the scope, or set up a free 30-minute intro call.</span></li>
+            <li><b>03</b><span><strong>Clear proposal</strong>Scope, deliverables, and pricing agreed before work starts.</span></li>
+          </ol>
+          <div class="contact-platforms">
+            <p>Prefer a platform?</p>
+            <a href="https://www.upwork.com/freelancers/~0110eb49d43b69795a" target="_blank" rel="noopener noreferrer"><img class="logo-invert" src="assets/tools/upwork.svg" width="22" height="22" alt="">Upwork <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/ahsannz/" target="_blank" rel="noopener noreferrer"><img src="assets/tools/linkedin.svg" width="22" height="22" alt="">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://arc.dev/@productsbyahsan" target="_blank" rel="noopener noreferrer"><img class="logo-invert" src="assets/tools/arc.svg" width="44" height="22" alt="">Arc <span aria-hidden="true">↗</span></a>
+            <a href="https://hubstafftalent.net/profiles/ahsan-nawaz-2" target="_blank" rel="noopener noreferrer"><img src="assets/tools/hubstaff-talent.svg" width="22" height="22" alt="">Hubstaff Talent <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <section data-backdrop="TECH STACK" class="section tool-stack" id="engineering" aria-labelledby="tools-title">
-      <span id="stack" class="stack-anchor" aria-hidden="true"></span>
-      <div class="section-heading compact"><p class="eyebrow">STACK &amp; TOOLS / 13 CATEGORIES</p><h2 id="tools-title">The tools behind your product.</h2><p>Explore my tools by engineering discipline: cloud and operations, application development, hosting, and AI platforms.</p></div>
-      <div class="stack-explorer" role="group" aria-label="Engineering stack explorer">
-        <p class="stack-swipe-hint">Swipe left or right to explore skills ↔</p>
-        <div class="stack-tabs sakuga-tab-scroll">
-          <sakuga-tabs id="skill-tabs" label="Engineering disciplines">
-            <option value="stack-panel-0">Cloud</option>
-            <option value="stack-panel-1">IaC &amp; automation</option>
-            <option value="stack-panel-2">Containers</option>
-            <option value="stack-panel-3">CI/CD &amp; GitOps</option>
-            <option value="stack-panel-4">Observability</option>
-            <option value="stack-panel-5">Security &amp; quality</option>
-            <option value="stack-panel-6">Databases</option>
-            <option value="stack-panel-7">Messaging</option>
-            <option value="stack-panel-8">Systems</option>
-            <option value="stack-panel-9">Web development</option>
-            <option value="stack-panel-10">Mobile &amp; KMP</option>
-            <option value="stack-panel-11">Domains &amp; hosting</option>
-            <option value="stack-panel-12">AI platforms</option>
-          </sakuga-tabs>
-        </div>
-        <div class="stack-panel" id="stack-panel-0" role="tabpanel" aria-label="Cloud" tabindex="0">
-          <div class="stack-layer"><div class="stack-number">01<span>/ 13</span></div><h3>Cloud platforms</h3><p>Cloud infrastructure and managed services.</p><div class="stack-evidence"><span>IN PRACTICE</span><p>AWS production provisioning, Azure banking AI infrastructure, and GKE staging delivery.</p><a href="#multi-cloud">Explore related work <span aria-hidden="true">↗</span></a></div></div>
-          <ul class="stack-tools" aria-label="Cloud platforms tools">
-            <li><span class="stack-icon tone-0 has-logo brand-amazonwebservices" aria-hidden="true"><img loading="lazy" src="assets/tools/amazonwebservices.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>AWS</strong><span>Cloud infrastructure</span></div></li>
-            <li><span class="stack-icon tone-1 has-logo brand-azure" aria-hidden="true"><img loading="lazy" src="assets/tools/azure.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Azure</strong><span>Cloud infrastructure &amp; services</span></div></li>
-            <li><span class="stack-icon tone-2 has-logo brand-googlecloud" aria-hidden="true"><img loading="lazy" src="assets/tools/googlecloud.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Google Cloud</strong><span>Cloud infrastructure &amp; services</span></div></li>
-            <li><span class="stack-icon tone-0 has-logo brand-digitalocean" aria-hidden="true"><img loading="lazy" src="assets/tools/digitalocean.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>DigitalOcean</strong><span>Application infrastructure</span></div></li>
-          </ul>
-        </div>
-        <div class="stack-panel" id="stack-panel-1" role="tabpanel" aria-label="IaC &amp; automation" tabindex="0" hidden>
-          <div class="stack-layer"><div class="stack-number">02<span>/ 13</span></div><h3>Infrastructure as code &amp; configuration</h3><p>Provision and configure repeatable environments.</p><div class="stack-evidence"><span>IN PRACTICE</span><p>Infrastructure provisioning and configuration automation across my cloud work.</p><a href="#tekrevol">Explore related work <span aria-hidden="true">↗</span></a></div></div>
-          <ul class="stack-tools" aria-label="Infrastructure as code &amp; configuration tools">
-            <li><span class="stack-icon tone-0 has-logo brand-terraform" aria-hidden="true"><img loading="lazy" src="assets/tools/terraform.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Terraform</strong><span>Infrastructure as code</span></div></li>
-            <li><span class="stack-icon tone-1 has-logo brand-ansible" aria-hidden="true"><img loading="lazy" src="assets/tools/ansible.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Ansible</strong><span>Configuration &amp; automation</span></div></li>
-            <li><span class="stack-icon tone-2 has-logo brand-amazonwebservices" aria-hidden="true"><img loading="lazy" src="assets/tools/amazonwebservices.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>CloudFormation</strong><span>AWS infrastructure templates</span></div></li>
-            <li><span class="stack-icon tone-0 has-logo brand-amazonwebservices" aria-hidden="true"><img loading="lazy" src="assets/tools/amazonwebservices.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>AWS CDK</strong><span>Infrastructure in code</span></div></li>
-          </ul>
-        </div>
-        <div class="stack-panel" id="stack-panel-2" role="tabpanel" aria-label="Containers" tabindex="0" hidden>
-          <div class="stack-layer"><div class="stack-number">03<span>/ 13</span></div><h3>Containers &amp; orchestration</h3><p>Build, package, and operate containerized workloads.</p><div class="stack-evidence"><span>IN PRACTICE</span><p>150+ node Kubernetes operations at Teresol; Helm platform components at Bank AL Habib.</p><a href="#bank-digital">Explore related work <span aria-hidden="true">↗</span></a></div></div>
-          <ul class="stack-tools" aria-label="Containers &amp; orchestration tools">
-            <li><span class="stack-icon tone-0 has-logo brand-kubernetes" aria-hidden="true"><img loading="lazy" src="assets/tools/kubernetes.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Kubernetes</strong><span>RKE2 · AKS · EKS · GKE</span></div></li>
-            <li><span class="stack-icon tone-1 has-logo brand-docker" aria-hidden="true"><img loading="lazy" src="assets/tools/docker.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Docker</strong><span>Containers &amp; Docker Swarm</span></div></li>
-            <li><span class="stack-icon tone-2 has-logo brand-helm" aria-hidden="true"><img loading="lazy" src="assets/tools/helm.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Helm</strong><span>Kubernetes release packaging</span></div></li>
-            <li><span class="stack-icon tone-0 has-logo brand-harbor" aria-hidden="true"><img loading="lazy" src="assets/tools/harbor.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Harbor</strong><span>Container image registry</span></div></li>
-            <li><span class="stack-icon tone-1 has-logo brand-longhorn" aria-hidden="true"><img loading="lazy" src="assets/tools/longhorn.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Longhorn</strong><span>Persistent cluster storage</span></div></li>
-          </ul>
-        </div>
-        <div class="stack-panel" id="stack-panel-3" role="tabpanel" aria-label="CI/CD &amp; GitOps" tabindex="0" hidden>
-          <div class="stack-layer"><div class="stack-number">04<span>/ 13</span></div><h3>Source control, CI/CD &amp; GitOps</h3><p>Version changes and automate the release lifecycle.</p><div class="stack-evidence"><span>IN PRACTICE</span><p>Automated delivery for web, mobile, and backend workloads.</p><a href="#tekrevol">Explore related work <span aria-hidden="true">↗</span></a></div></div>
-          <ul class="stack-tools" aria-label="Source control, CI/CD &amp; GitOps tools">
-            <li><span class="stack-icon tone-2 has-logo brand-git" aria-hidden="true"><img loading="lazy" src="assets/tools/git.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Git</strong><span>Version control</span></div></li>
-            <li><span class="stack-icon tone-0 has-logo brand-jenkins" aria-hidden="true"><img loading="lazy" src="assets/tools/jenkins.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Jenkins</strong><span>Build &amp; delivery pipelines</span></div></li>
-            <li><span class="stack-icon tone-1 has-logo brand-bitbucket" aria-hidden="true"><img loading="lazy" src="assets/tools/bitbucket.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Bitbucket Pipelines</strong><span>Repository-driven delivery</span></div></li>
-            <li><span class="stack-icon tone-2 has-logo brand-githubactions" aria-hidden="true"><img loading="lazy" src="assets/tools/githubactions.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>GitHub Actions</strong><span>Workflow automation</span></div></li>
-            <li><span class="stack-icon tone-0 has-logo brand-gitlab" aria-hidden="true"><img loading="lazy" src="assets/tools/gitlab.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>GitLab CI/CD</strong><span>Source control &amp; CI/CD</span></div></li>
-            <li><span class="stack-icon tone-1 has-logo brand-argocd" aria-hidden="true"><img loading="lazy" src="assets/tools/argocd.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Argo CD</strong><span>Staging GitOps delivery</span></div></li>
-          </ul>
-        </div>
-        <div class="stack-panel" id="stack-panel-4" role="tabpanel" aria-label="Observability" tabindex="0" hidden>
-          <div class="stack-layer"><div class="stack-number">05<span>/ 13</span></div><h3>Monitoring, logging &amp; observability</h3><p>Understand system health through metrics, logs, and errors.</p><div class="stack-evidence"><span>IN PRACTICE</span><p>Dashboards, alerts, logging, and production troubleshooting for banking and AI workloads.</p><a href="#digimate">Explore related work <span aria-hidden="true">↗</span></a></div></div>
-          <ul class="stack-tools" aria-label="Monitoring, logging &amp; observability tools">
-            <li><span class="stack-icon tone-0 has-logo brand-grafana" aria-hidden="true"><img loading="lazy" src="assets/tools/grafana.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Grafana</strong><span>Dashboards &amp; visibility</span></div></li>
-            <li><span class="stack-icon tone-1 has-logo brand-prometheus" aria-hidden="true"><img loading="lazy" src="assets/tools/prometheus.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Prometheus</strong><span>Metrics &amp; alerting</span></div></li>
-            <li><span class="stack-icon tone-2 has-logo brand-datadog" aria-hidden="true"><img loading="lazy" src="assets/tools/datadog.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Datadog</strong><span>Infrastructure monitoring</span></div></li>
-            <li><span class="stack-icon tone-0 has-logo brand-elasticsearch" aria-hidden="true"><img loading="lazy" src="assets/tools/elasticsearch.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>EFK</strong><span>Centralized logging</span></div></li>
-            <li><span class="stack-icon tone-1 has-logo brand-sentry" aria-hidden="true"><img loading="lazy" src="assets/tools/sentry.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Sentry</strong><span>Application error tracking</span></div></li>
-          </ul>
-        </div>
-        <div class="stack-panel" id="stack-panel-5" role="tabpanel" aria-label="Security &amp; quality" tabindex="0" hidden>
-          <div class="stack-layer"><div class="stack-number">06<span>/ 13</span></div><h3>Security &amp; code quality</h3><p>Review code quality and surface security issues.</p><div class="stack-evidence"><span>IN PRACTICE</span><p>Quality gates, vulnerability scanning, and security event monitoring.</p><a href="#capabilities">Explore related work <span aria-hidden="true">↗</span></a></div></div>
-          <ul class="stack-tools" aria-label="Security &amp; code quality tools">
-            <li><span class="stack-icon tone-0 has-logo brand-sonarqube" aria-hidden="true"><img loading="lazy" src="assets/tools/sonarqube.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>SonarQube</strong><span>Code quality analysis</span></div></li>
-            <li><span class="stack-icon tone-2 has-logo brand-trivy" aria-hidden="true"><img loading="lazy" src="assets/tools/trivy.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Trivy</strong><span>Container image scanning</span></div></li>
-            <li><span class="stack-icon tone-1" aria-hidden="true">SI</span><div><strong>SIEM</strong><span>Security event monitoring</span></div></li>
-          </ul>
-        </div>
-        <div class="stack-panel" id="stack-panel-6" role="tabpanel" aria-label="Databases" tabindex="0" hidden>
-          <div class="stack-layer"><div class="stack-number">07<span>/ 13</span></div><h3>Databases &amp; caching</h3><p>Store application data and support fast access.</p><div class="stack-evidence"><span>IN PRACTICE</span><p>Database and cache infrastructure supporting application workloads.</p><a href="#architecture">Explore related work <span aria-hidden="true">↗</span></a></div></div>
-          <ul class="stack-tools" aria-label="Databases &amp; caching tools">
-            <li><span class="stack-icon tone-0 has-logo brand-postgresql" aria-hidden="true"><img loading="lazy" src="assets/tools/postgresql.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>PostgreSQL</strong><span>Relational database</span></div></li>
-            <li><span class="stack-icon tone-1 has-logo brand-mongodb" aria-hidden="true"><img loading="lazy" src="assets/tools/mongodb.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>MongoDB</strong><span>Document database</span></div></li>
-            <li><span class="stack-icon tone-2 has-logo brand-mysql" aria-hidden="true"><img loading="lazy" src="assets/tools/mysql.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>MySQL</strong><span>Relational database</span></div></li>
-            <li><span class="stack-icon tone-0 has-logo brand-redis" aria-hidden="true"><img loading="lazy" src="assets/tools/redis.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Redis / KeyDB</strong><span>Caching &amp; in-memory data</span></div></li>
-          </ul>
-        </div>
-        <div class="stack-panel" id="stack-panel-7" role="tabpanel" aria-label="Messaging" tabindex="0" hidden>
-          <div class="stack-layer"><div class="stack-number">08<span>/ 13</span></div><h3>Messaging &amp; event streaming</h3><p>Connect services through queues and event streams.</p><div class="stack-evidence"><span>IN PRACTICE</span><p>Messaging infrastructure alongside cloud and application services.</p><a href="#architecture">Explore related work <span aria-hidden="true">↗</span></a></div></div>
-          <ul class="stack-tools" aria-label="Messaging &amp; event streaming tools">
-            <li><span class="stack-icon tone-1 has-logo brand-apachekafka" aria-hidden="true"><img loading="lazy" src="assets/tools/apachekafka.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Kafka</strong><span>Event streaming</span></div></li>
-            <li><span class="stack-icon tone-2 has-logo brand-rabbitmq" aria-hidden="true"><img loading="lazy" src="assets/tools/rabbitmq.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>RabbitMQ</strong><span>Message queues</span></div></li>
-          </ul>
-        </div>
-        <div class="stack-panel" id="stack-panel-8" role="tabpanel" aria-label="Systems" tabindex="0" hidden>
-          <div class="stack-layer"><div class="stack-number">09<span>/ 13</span></div><h3>Operating systems &amp; scripting</h3><p>Administer servers and automate operational tasks.</p><div class="stack-evidence"><span>IN PRACTICE</span><p>Server operations, shell automation, and engineering tooling.</p><a href="#capabilities">Explore related work <span aria-hidden="true">↗</span></a></div></div>
-          <ul class="stack-tools" aria-label="Operating systems &amp; scripting tools">
-            <li><span class="stack-icon tone-0 has-logo brand-linux" aria-hidden="true"><img loading="lazy" src="assets/tools/linux.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Linux</strong><span>Server operations</span></div></li>
-            <li><span class="stack-icon tone-1 has-logo brand-windows8" aria-hidden="true"><img loading="lazy" src="assets/tools/windows8.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Windows Server</strong><span>Windows workloads</span></div></li>
-            <li><span class="stack-icon tone-1 has-logo brand-bash" aria-hidden="true"><img loading="lazy" src="assets/tools/bash.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Bash / PowerShell</strong><span>Shell automation</span></div></li>
-            <li><span class="stack-icon tone-2 has-logo brand-python" aria-hidden="true"><img loading="lazy" src="assets/tools/python.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Python / Go</strong><span>Application tooling &amp; automation</span></div></li>
-          </ul>
-        </div>
-        <div class="stack-panel" id="stack-panel-9" role="tabpanel" aria-label="Web development" tabindex="0" hidden>
-          <div class="stack-layer"><div class="stack-number">10<span>/ 13</span></div><h3>Web &amp; backend development</h3><p>Build website interfaces and connect application backends.</p><div class="stack-evidence"><span>IN PRACTICE</span><p>OneView’s product website, built and launched alongside the app.</p><a href="#oneview">Explore related work <span aria-hidden="true">↗</span></a></div></div>
-          <ul class="stack-tools" aria-label="Web &amp; backend development tools">
-            <li><span class="stack-icon tone-0 has-logo brand-html5" aria-hidden="true"><img loading="lazy" src="assets/tools/html5.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>HTML5</strong><span>Website structure</span></div></li>
-            <li><span class="stack-icon tone-1 has-logo brand-css3" aria-hidden="true"><img loading="lazy" src="assets/tools/css3.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>CSS3</strong><span>Responsive layouts</span></div></li>
-            <li><span class="stack-icon tone-2 has-logo brand-javascript" aria-hidden="true"><img loading="lazy" src="assets/tools/javascript.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>JavaScript</strong><span>Frontend interactions</span></div></li>
-            <li><span class="stack-icon tone-2 has-logo brand-dot-net" aria-hidden="true"><img loading="lazy" src="assets/tools/dot-net.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>IIS / .NET</strong><span>Backend development &amp; IIS hosting</span></div></li>
-          </ul>
-        </div>
-        <div class="stack-panel" id="stack-panel-10" role="tabpanel" aria-label="Mobile &amp; KMP" tabindex="0" hidden>
-          <div class="stack-layer"><div class="stack-number">11<span>/ 13</span></div><h3>Mobile &amp; Kotlin Multiplatform</h3><p>Build apps with shared logic and platform integration.</p><div class="stack-evidence"><span>IN PRACTICE</span><p>Independent app development and release ownership for OneView.</p><a href="#oneview">Explore related work <span aria-hidden="true">↗</span></a></div></div>
-          <ul class="stack-tools" aria-label="Mobile &amp; Kotlin Multiplatform tools">
-            <li><span class="stack-icon tone-0 has-logo brand-kotlin" aria-hidden="true"><img loading="lazy" src="assets/tools/kotlin.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Kotlin / KMP</strong><span>Kotlin Multiplatform · shared app logic</span></div></li>
-            <li><span class="stack-icon tone-1 has-logo brand-android" aria-hidden="true"><img loading="lazy" src="assets/tools/android.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Android</strong><span>Mobile app delivery</span></div></li>
-          </ul>
-        </div>
-        <div class="stack-panel" id="stack-panel-11" role="tabpanel" aria-label="Domains &amp; hosting" tabindex="0" hidden>
-          <div class="stack-layer"><div class="stack-number">12<span>/ 13</span></div><h3>Domains, DNS, hosting &amp; HTTPS</h3><p>Work with any domain registrar or hosting provider. Namecheap, GoDaddy, and Hostinger are examples; I can manage domain purchases, DNS, hosting, migrations, and HTTPS on your chosen platform.</p><div class="stack-evidence"><span>IN PRACTICE</span><p>OneView’s domain purchase, hosting, DNS, SSL, and live deployment.</p><a href="#oneview">Explore related work <span aria-hidden="true">↗</span></a></div></div>
-          <ul class="stack-tools" aria-label="Domains, DNS, hosting &amp; HTTPS tools">
-            <li><span class="stack-icon tone-0 has-logo brand-godaddy" aria-hidden="true"><img loading="lazy" src="assets/tools/godaddy.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>GoDaddy</strong><span>Example registrar · domain &amp; DNS</span></div></li>
-            <li><span class="stack-icon tone-1 has-logo brand-hostinger" aria-hidden="true"><img loading="lazy" src="assets/tools/hostinger.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Hostinger</strong><span>Example provider · hosting &amp; domains</span></div></li>
-            <li><span class="stack-icon tone-2 has-logo brand-letsencrypt" aria-hidden="true"><img loading="lazy" src="assets/tools/letsencrypt.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Let’s Encrypt / SSL</strong><span>HTTPS certificates</span></div></li>
-            <li><span class="stack-icon tone-0 has-logo brand-nginx" aria-hidden="true"><img loading="lazy" src="assets/tools/nginx.svg" width="30" height="30" alt="" decoding="async"></span><div><strong>Nginx</strong><span>Web server · reverse proxy · ingress</span></div></li>
-          </ul>
-        </div>
-        <div class="stack-panel" id="stack-panel-12" role="tabpanel" aria-label="AI platforms" tabindex="0" hidden>
-          <div class="stack-layer"><div class="stack-number">13<span>/ 13</span></div><h3>AI platforms &amp; model serving</h3><p>Run model inference and work with cloud AI services.</p><div class="stack-evidence"><span>IN PRACTICE</span><p>AI platform infrastructure, serving options, and production operations.</p><a href="#ai-infrastructure">Explore related work <span aria-hidden="true">↗</span></a></div></div>
-          <ul class="stack-tools" aria-label="AI platforms &amp; model serving tools">
-            <li><span class="stack-icon tone-2 has-logo brand-ollama" aria-hidden="true"><img loading="lazy" src="assets/tools/ollama.png" width="30" height="30" alt="" decoding="async"></span><div><strong>Ollama</strong><span>AI model serving</span></div></li>
-            <li><span class="stack-icon tone-0 has-logo brand-foundry" aria-hidden="true"><img loading="lazy" src="assets/tools/azure-ai-foundry.jpg" width="30" height="30" alt="" decoding="async"></span><div><strong>Microsoft Foundry</strong><span>Cloud AI platform</span></div></li>
-          </ul>
-        </div>
-        <div class="stack-controls"><sakuga-button variant="secondary" type="button" class="stack-arrow stack-prev" aria-label="Previous tool category">←</sakuga-button><div class="stack-position"><span class="stack-current">01</span><span class="stack-progress" aria-hidden="true"><i></i></span><span>13</span></div><div class="stack-control-end"><sakuga-button variant="secondary" type="button" class="stack-play" aria-pressed="true">Pause tour</sakuga-button><sakuga-button variant="secondary" type="button" class="stack-arrow stack-next" aria-label="Next tool category">→</sakuga-button></div></div>
-      </div>
-    </section>
-
-    <section data-backdrop="THE PIPELINE" class="section architecture" id="architecture" aria-labelledby="architecture-title">
-      <div class="section-heading compact">
-        <p class="eyebrow">SANITIZED REFERENCE ARCHITECTURE</p>
-        <h2 id="architecture-title">One continuous path from idea to production.</h2>
-        <p>Follow a connected delivery flow through the tools I work with, from the first idea to production and back through feedback.</p>
-      </div>
-      <div class="ai-diagram delivery-architecture">
-        <div class="ai-diagram-heading"><span>CONTINUOUS DELIVERY / REFERENCE FLOW</span><sakuga-button variant="secondary" class="ai-motion-toggle" type="button" aria-pressed="false">Pause flow</sakuga-button></div>
-        <div class="ai-network-scroll" tabindex="0" role="region" aria-label="Delivery architecture; scroll horizontally on small screens"><svg class="ai-network delivery-network" viewBox="0 0 1000 390" role="group" aria-label="Interactive delivery architecture from idea to production and back through feedback"><rect class="ai-security-zone" x="14" y="65" width="972" height="268" rx="16"/><text class="ai-zone-label" x="28" y="53">REVIEWED CHANGES · RELEASE SAFETY · REPEATABLE INFRASTRUCTURE</text><path class="ai-connection" d="M225 136H270"/><circle class="ai-request-dot" r="4"><animateMotion dur="2.2s" path="M225 136H270" repeatCount="indefinite" begin="indefinite"/></circle><path class="ai-connection" d="M470 136H515"/><circle class="ai-request-dot" r="4"><animateMotion dur="2.35s" path="M470 136H515" repeatCount="indefinite" begin="indefinite"/></circle><path class="ai-connection" d="M715 136H760"/><circle class="ai-request-dot" r="4"><animateMotion dur="2.5s" path="M715 136H760" repeatCount="indefinite" begin="indefinite"/></circle><path class="ai-connection" d="M860 172V245"/><circle class="ai-request-dot" r="4"><animateMotion dur="2.6500000000000004s" path="M860 172V245" repeatCount="indefinite" begin="indefinite"/></circle><path class="ai-connection" d="M760 281H715"/><circle class="ai-request-dot" r="4"><animateMotion dur="2.8000000000000003s" path="M760 281H715" repeatCount="indefinite" begin="indefinite"/></circle><path class="ai-connection" d="M515 281H470"/><circle class="ai-request-dot" r="4"><animateMotion dur="2.95s" path="M515 281H470" repeatCount="indefinite" begin="indefinite"/></circle><path class="ai-connection" d="M270 281H225"/><circle class="ai-request-dot" r="4"><animateMotion dur="3.1s" path="M270 281H225" repeatCount="indefinite" begin="indefinite"/></circle><path class="ai-connection" d="M125 317V355H8V136H25"/><circle class="ai-request-dot" r="4"><animateMotion dur="3.25s" path="M125 317V355H8V136H25" repeatCount="indefinite" begin="indefinite"/></circle><g class="ai-network-node" role="button" tabindex="0" aria-pressed="false" aria-label="Stage 1: Idea &amp; scope" data-ai-description="Define the goal, release boundaries, and a practical delivery plan. Tools: Requirements · architecture." data-ai-node="delivery-0"><rect x="25" y="100" width="200" height="72" rx="9"/><text class="delivery-stage-number" x="37" y="118">01</text><text class="ai-node-title" x="125" y="125">Idea &amp; scope</text><text class="ai-node-sub" x="125" y="146">Requirements · architecture</text></g><g class="ai-network-node" role="button" tabindex="0" aria-pressed="false" aria-label="Stage 2: Source control" data-ai-description="Review application code and infrastructure changes before merging. Tools: Git · Bitbucket · GitLab." data-ai-node="delivery-1"><rect x="270" y="100" width="200" height="72" rx="9"/><text class="delivery-stage-number" x="282" y="118">02</text><text class="ai-node-title" x="370" y="125">Source control</text><text class="ai-node-sub" x="370" y="146">Git · Bitbucket · GitLab</text></g><g class="ai-network-node" role="button" tabindex="0" aria-pressed="false" aria-label="Stage 3: Build &amp; test" data-ai-description="Run automated builds, tests, and quality gates on each change. Tools: Jenkins · GitHub Actions · SonarQube." data-ai-node="delivery-2"><rect x="515" y="100" width="200" height="72" rx="9"/><text class="delivery-stage-number" x="527" y="118">03</text><text class="ai-node-title" x="615" y="125">Build &amp; test</text><text class="ai-node-sub" x="615" y="146">Jenkins · GitHub Actions</text><text class="ai-node-sub" x="615" y="160">SonarQube</text></g><g class="ai-network-node" role="button" tabindex="0" aria-pressed="false" aria-label="Stage 4: Package &amp; publish" data-ai-description="Build versioned container images and publish release artifacts. Tools: Docker · Harbor." data-ai-node="delivery-3"><rect x="760" y="100" width="200" height="72" rx="9"/><text class="delivery-stage-number" x="772" y="118">04</text><text class="ai-node-title" x="860" y="125">Package &amp; publish</text><text class="ai-node-sub" x="860" y="146">Docker · Harbor</text></g><g class="ai-network-node" role="button" tabindex="0" aria-pressed="false" aria-label="Stage 5: Provision" data-ai-description="Create repeatable cloud environments with infrastructure as code. Tools: Terraform · Ansible · AWS CDK." data-ai-node="delivery-4"><rect x="760" y="245" width="200" height="72" rx="9"/><text class="delivery-stage-number" x="772" y="263">05</text><text class="ai-node-title" x="860" y="270">Provision</text><text class="ai-node-sub" x="860" y="291">Terraform · Ansible</text><text class="ai-node-sub" x="860" y="305">AWS CDK</text></g><g class="ai-network-node" role="button" tabindex="0" aria-pressed="false" aria-label="Stage 6: Deploy" data-ai-description="Roll out workloads to AKS, EKS, GKE, or RKE2 with a rollback plan. Tools: Argo CD · Helm · Kubernetes." data-ai-node="delivery-5"><rect x="515" y="245" width="200" height="72" rx="9"/><text class="delivery-stage-number" x="527" y="263">06</text><text class="ai-node-title" x="615" y="270">Deploy</text><text class="ai-node-sub" x="615" y="291">Argo CD · Helm</text><text class="ai-node-sub" x="615" y="305">Kubernetes</text></g><g class="ai-network-node" role="button" tabindex="0" aria-pressed="false" aria-label="Stage 7: Production" data-ai-description="Serve traffic with resilient infrastructure, storage, and application services. Tools: AWS · Azure · GCP · Nginx." data-ai-node="delivery-6"><rect x="270" y="245" width="200" height="72" rx="9"/><text class="delivery-stage-number" x="282" y="263">07</text><text class="ai-node-title" x="370" y="270">Production</text><text class="ai-node-sub" x="370" y="291">AWS · Azure · GCP</text><text class="ai-node-sub" x="370" y="305">Nginx</text></g><g class="ai-network-node" role="button" tabindex="0" aria-pressed="false" aria-label="Stage 8: Observe &amp; improve" data-ai-description="Use metrics, logs, and alerts to guide the next improvement. Tools: Prometheus · Grafana · EFK · Sentry." data-ai-node="delivery-7"><rect x="25" y="245" width="200" height="72" rx="9"/><text class="delivery-stage-number" x="37" y="263">08</text><text class="ai-node-title" x="125" y="270">Observe &amp; improve</text><text class="ai-node-sub" x="125" y="291">Prometheus · Grafana</text><text class="ai-node-sub" x="125" y="305">EFK · Sentry</text></g><text class="ai-zone-label" x="310" y="374">PRODUCTION FEEDBACK → THE NEXT IDEA, IMPROVEMENT &amp; RELEASE</text></svg></div>
-        <p class="ai-node-detail" aria-live="polite">Select a delivery stage to explore its tools and purpose. Follow the flow across the top row, back along the bottom row, and through the feedback loop.</p>
-        <div class="runtime-services"><div><span>DATA &amp; MESSAGING</span><p>PostgreSQL · MongoDB · MySQL · Redis · KeyDB · Kafka · RabbitMQ</p></div><div><span>INFRASTRUCTURE FOUNDATION</span><p>Linux · Windows Server · CloudFormation · Longhorn · Docker Swarm</p></div></div>
-        <p class="ai-diagram-note">An illustrative delivery flow using my stack. Tools are selected to fit each project.</p>
-      </div>
-    </section>
-
-    <section data-backdrop="IN MOTION" class="section video-cv" id="video-cv" aria-labelledby="video-cv-title">
-      <div class="video-cv-copy">
-        <p class="eyebrow">PORTFOLIO VIDEO OVERVIEW</p>
-        <h2 id="video-cv-title">My portfolio.<br> In one video.</h2>
-        <p>A slide-based overview of my Cloud &amp; DevOps experience, skills, and selected projects—all summarized in one video.</p>
-        <a class="video-cv-link" href="https://www.youtube.com/watch?v=zOjXJfv1N1g" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="video-cv-player">
-        <iframe width="1337" height="752" src="https://www.youtube.com/embed/zOjXJfv1N1g" title="Ahsan Nawaz | Multi-Cloud DevOps Engineer – Video CV" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-    </section>
-
-    <section data-backdrop="LET’S TALK" class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="section-heading compact">
-        <p class="eyebrow">CONTACT</p>
-        <h2 id="contact-title">Let’s build, launch, or improve your product.</h2>
-        <p>Need cloud or DevOps help, a full-stack website, a KMP app, or someone to handle your domain and hosting? Tell me what you need. I can help with a specific task or take your project from scratch to live.</p>
-      </div>
-      <div class="contact-layout">
-        <div class="contact-platforms">
-          <p class="eyebrow">LET’S CONNECT</p><p>You’ll speak directly with the engineer doing the work. Share your goal and current challenge; I’ll reply to understand the scope and agree on the next step.</p>
-          <sakuga-button variant="secondary" class="sakuga-link" data-href="https://www.upwork.com/freelancers/~0110eb49d43b69795a" data-target="_blank" data-rel="noopener noreferrer"><span class="sakuga-button-content"><span class="platform-button-label"><img class="platform-button-logo" src="assets/tools/upwork.svg" width="24" height="24" alt="" aria-hidden="true">Discuss on Upwork</span><span aria-hidden="true">↗</span></span></sakuga-button>
-          <sakuga-button variant="secondary" class="sakuga-link" data-href="https://arc.dev/@productsbyahsan" data-target="_blank" data-rel="noopener noreferrer"><span class="sakuga-button-content"><span class="platform-button-label"><img class="platform-button-logo" src="assets/tools/arc.svg" width="64" height="24" alt="" aria-hidden="true">Connect on Arc</span><span aria-hidden="true">↗</span></span></sakuga-button>
-          <sakuga-button variant="secondary" class="sakuga-link" data-href="https://hubstafftalent.net/profiles/ahsan-nawaz-2" data-target="_blank" data-rel="noopener noreferrer"><span class="sakuga-button-content"><span class="platform-button-label"><img class="platform-button-logo" src="assets/tools/hubstaff-talent.svg" width="24" height="24" alt="" aria-hidden="true">Connect on Hubstaff Talent</span><span aria-hidden="true">↗</span></span></sakuga-button>
-          <sakuga-button variant="secondary" class="sakuga-link" data-href="https://www.linkedin.com/in/ahsannz/" data-target="_blank" data-rel="noopener noreferrer"><span class="sakuga-button-content"><span class="platform-button-label"><img class="platform-button-logo" src="assets/tools/linkedin.svg" width="24" height="24" alt="" aria-hidden="true">Connect on LinkedIn</span><span aria-hidden="true">↗</span></span></sakuga-button>
-        <ul class="contact-expectations"><li>Free 30-minute introductory call on request</li><li>Clear scope, deliverables, and pricing before work starts</li><li>Documented setup and practical handover</li><li>Remote collaboration worldwide</li></ul>
-        </div>
-        <div class="contact-form-wrap">
-          <div class="contact-fox-dock" id="contact-fox-dock" role="group" hidden aria-label="Fox message helper"></div>
-        <form class="project-contact-form" id="contact-form" tabindex="-1" aria-label="Project enquiry" action="https://formsubmit.co/ajax/productsbyahsan@gmail.com" method="POST">
+        <form class="brief" id="contact-form" data-brief action="https://formsubmit.co/ajax/productsbyahsan@gmail.com" method="POST" aria-label="Project enquiry">
           <input type="hidden" name="_subject" value="New project enquiry — Ahsan Nawaz portfolio">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="form-row"><sakuga-input name="name" label="Your name" autocomplete="name" placeholder="Your full name" maxlength="100" required></sakuga-input><sakuga-input type="email" name="email" label="Your email" autocomplete="email" placeholder="you@example.com" maxlength="254" required></sakuga-input></div>
-          <label>Your project or consultation request<textarea name="message" rows="5" minlength="20" maxlength="5000" placeholder="What do you need built, launched, automated, or fixed? Share your website, app, cloud, domain, or hosting needs and your timeline." required></textarea></label>
-          <div class="send-check" id="send-check">
-            <div class="send-check-heading"><span id="send-slider-label">Slide to unlock sending</span><span id="send-check-state">Slide to unlock</span></div>
-            <sakuga-slider id="send-slider" value="0" min="0" max="100" step="1" unit="%" label="Slide to send: move to 100 to unlock the send button" aria-describedby="send-slider-help"></sakuga-slider>
-            <small id="send-slider-help">Drag to the end. Keyboard: use the arrow keys or press End.</small>
+          <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <fieldset class="chips">
+            <legend>What do you need? <span>Pick any</span></legend>
+            <label><input type="checkbox" name="services[]" value="Cloud & Kubernetes"><span>Cloud &amp; Kubernetes</span></label>
+            <label><input type="checkbox" name="services[]" value="CI/CD"><span>CI/CD</span></label>
+            <label><input type="checkbox" name="services[]" value="Monitoring & support"><span>Monitoring &amp; support</span></label>
+            <label><input type="checkbox" name="services[]" value="AI infrastructure"><span>AI infrastructure</span></label>
+            <label><input type="checkbox" name="services[]" value="Website or app"><span>Website or app</span></label>
+            <label><input type="checkbox" name="services[]" value="Domain & hosting"><span>Domain &amp; hosting</span></label>
+            <label><input type="checkbox" name="services[]" value="Consultation"><span>Free intro call</span></label>
+          </fieldset>
+          <div class="field-row">
+            <label class="field"><span>Your name</span><input name="name" autocomplete="name" maxlength="100" required placeholder="Jane Smith"></label>
+            <label class="field"><span>Your email</span><input type="email" name="email" autocomplete="email" maxlength="254" required placeholder="you@company.com"></label>
           </div>
-          <div class="form-submit-row"><sakuga-button id="contact-submit" type="submit" disabled>Send enquiry</sakuga-button><small>I’ll reply to your email to discuss the next step.</small></div>
-          <p id="contact-status" class="contact-status" role="status" aria-live="polite" aria-atomic="true"></p>
-          <noscript><p>Please enable JavaScript to use this form, or contact me through Upwork or LinkedIn.</p></noscript>
+          <label class="field"><span>Your project</span><textarea name="message" rows="4" minlength="10" maxlength="5000" required placeholder="What do you need built, launched, automated, or fixed? Your timeline helps too."></textarea></label>
+          <div class="brief-submit">
+            <button class="btn btn-primary magnetic" type="submit">Send brief <span aria-hidden="true">→</span></button>
+            <p class="brief-status" role="status" aria-live="polite"></p>
+          </div>
+          <noscript><p>Please enable JavaScript to send this form, or contact me through Upwork or LinkedIn.</p></noscript>
         </form>
-        </div>
       </div>
     </section>
-
-
   </main>
 
-  <footer>
-    <span>© 2026 Ahsan Nawaz</span>
-    <span class="footer-note"><span>Engineering reliability. Innovating remotely.</span><span class="footer-availability">Available worldwide.</span></span>
-  </footer>
-  <aside class="fox-companion" aria-label="Fox companion" data-channel="email">
-    <button class="fox-hint" type="button" aria-label="Give the fox a head pat" hidden>
-      <span class="fox-hint-label">A little head pat? 🥺</span>
-    </button>
-    <div class="fox-message" hidden>
-      <button class="fox-message-close" type="button" aria-label="Close fox message">×</button>
-      <p class="fox-message-text" role="status" aria-live="polite" aria-atomic="true"></p>
-      <a class="fox-message-contact" href="#contact-form">Send me a message ↗</a>
+  <footer class="footer">
+    <p class="footer-big" aria-hidden="true">Build · Deploy · Keep it running</p>
+    <div class="footer-row">
+      <span>© 2026 Ahsan Nawaz</span>
+      <span>Karachi, Pakistan · Remote worldwide</span>
+      <a href="#top">Back to top ↑</a>
     </div>
-    <button class="fox-boop" type="button" aria-label="Pet the riso fox for a hint"><span class="fox-sprite"><span class="fox-directions"></span><span class="fox-reactions" hidden></span></span></button>
-    <button class="fox-dismiss" type="button" aria-label="Hide fox companion">×</button>
-    <button class="fox-restore" type="button" aria-label="Show fox companion" hidden>Show fox</button>
-  </aside>
+  </footer>
+
+  <!-- ============ CONVERSION LAYER ============ -->
+  <button class="dock" type="button" data-open-brief aria-label="Start a project with Ahsan">
+    <span class="dock-avatar"><img src="assets/ahsan-rim-480.webp" width="40" height="40" alt=""><i aria-hidden="true"></i></span>
+    <span class="dock-text"><strong>Have a project in mind?</strong><span>Send a quick brief →</span></span>
+  </button>
+
+  <div class="drawer" id="brief-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-scrim" data-close-brief></div>
+    <div class="drawer-panel">
+      <button class="drawer-close" type="button" data-close-brief aria-label="Close">×</button>
+      <div class="drawer-head">
+        <img src="assets/ahsan-rim-480.webp" width="56" height="56" alt="">
+        <div><p class="eyebrow">Quick brief</p><h2 id="drawer-title">What are we building?</h2></div>
+      </div>
+      <form class="brief brief-compact" data-brief action="https://formsubmit.co/ajax/productsbyahsan@gmail.com" method="POST" aria-label="Quick project brief">
+        <input type="hidden" name="_subject" value="Quick brief — Ahsan Nawaz portfolio">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset class="chips">
+          <legend>I need help with</legend>
+          <label><input type="checkbox" name="services[]" value="Cloud & Kubernetes"><span>Cloud &amp; Kubernetes</span></label>
+          <label><input type="checkbox" name="services[]" value="CI/CD"><span>CI/CD</span></label>
+          <label><input type="checkbox" name="services[]" value="Monitoring & support"><span>Monitoring &amp; support</span></label>
+          <label><input type="checkbox" name="services[]" value="AI infrastructure"><span>AI infrastructure</span></label>
+          <label><input type="checkbox" name="services[]" value="Website or app"><span>Website or app</span></label>
+          <label><input type="checkbox" name="services[]" value="Domain & hosting"><span>Domain &amp; hosting</span></label>
+          <label><input type="checkbox" name="services[]" value="Consultation"><span>Free intro call</span></label>
+        </fieldset>
+        <label class="field"><span>A few lines about it</span><textarea name="message" rows="3" minlength="10" maxlength="5000" required placeholder="Goal, current stack, timeline…"></textarea></label>
+        <div class="field-row">
+          <label class="field"><span>Name</span><input name="name" autocomplete="name" maxlength="100" required></label>
+          <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        </div>
+        <div class="brief-submit">
+          <button class="btn btn-primary" type="submit">Send brief <span aria-hidden="true">→</span></button>
+          <p class="brief-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
 </body>
 </html>
