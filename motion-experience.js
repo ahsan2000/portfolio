@@ -8,7 +8,7 @@
   // Only offer in-page links whose target exists on this page (index and Upwork pages differ).
   const onPage = ([href]) => href === '#top' || !!document.getElementById(href.slice(1));
   const chapters = [['#top','Home'],['#work','Production work'],['#side-projects','Side projects'],['#capabilities','Services'],['#experience','Experience'],['#multi-cloud','Multi-cloud'],['#engineering','Tech stack'],['#contact','Let’s talk']].filter(onPage);
-  const shortcuts = [['assets/Ahsan-Nawaz-DevOps-Resume.pdf?v=20261024','Résumé (PDF)',true],['#video-cv','Video overview'],['#architecture','Delivery pipeline'],['#ai-infrastructure','AI & LLM infrastructure'],['#consulting','Consulting & reviews']].filter(([href,,external])=>external||onPage([href]));
+  const shortcuts = [['assets/Ahsan-Nawaz-DevOps-Resume.pdf?v=20261207','Résumé (PDF)',true],['#video-cv','Video overview'],['#architecture','Delivery pipeline'],['#ai-infrastructure','AI & LLM infrastructure'],['#consulting','Consulting & reviews']].filter(([href,,external])=>external||onPage([href]));
   const profiles = [['https://github.com/ahsan2000','GitHub'],['https://www.linkedin.com/in/ahsannz/','LinkedIn'],['https://www.upwork.com/freelancers/~0110eb49d43b69795a','Upwork'],['https://arc.dev/@productsbyahsan','Arc']];
   const linkList = (items, offset) => items.map(([href,label,external],i)=>{
     const ext = external || /^https?:/.test(href);
