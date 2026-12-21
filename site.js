@@ -81,6 +81,7 @@
   const board = pipe && $('.pipe-board', pipe), nodes = pipe ? $$('.pipe-node', pipe) : [];
   const pathTrack = pipe && $('.pipe-track', pipe), pathFill = pipe && $('.pipe-fill', pipe), commit = pipe && $('.pipe-commit', pipe);
   const consoleEl = pipe && $('.pipe-console', pipe), stageEl = pipe && $('.pipe-stage', pipe), descEl = pipe && $('.pipe-desc', pipe);
+  const mind = $('.scene-mind'), afterHours = $('#side-projects');
   const stackCards = $$('.stack-card');
   const services = $('#services');
   const chapters = $$('[data-chapter]');
@@ -125,6 +126,7 @@
       pathTrack.setAttribute('d', d); pathFill.setAttribute('d', d);
       pathFill.style.strokeDasharray = pipeLen;
     }
+    if (mind && motion) measureMind();
     force = true;
   }
 
@@ -356,6 +358,94 @@
     consoleEl.classList.toggle('is-done', p > .93);
   }
 
+  /* ---------- After hours: thoughts drift in, the brain works them out, apps come out ---------- */
+  const mindEls = mind && {
+    pin: $('.pin', mind), brain: $('.mind-brain', mind), threads: $('.mind-threads', mind),
+    thoughts: $$('.mind-thought', mind), lit: $$('.mind-lit path', mind), ideas: $$('.mind-idea', mind),
+    clock: $('.mind-caption time', mind), line: $('.mind-caption span', mind)
+  };
+  // Where each thought hovers, as a fraction of the viewport.
+  const mindHomes = {
+    wide: [[.15, .25], [.85, .21], [.12, .5], [.88, .47], [.17, .75], [.84, .73], [.37, .17], [.62, .86]],
+    small: [[.27, .155], [.74, .18], [.25, .25], [.75, .275], [.27, .67], [.74, .7], [.27, .77], [.74, .8]]
+  };
+  const mindLines = [[0, 'Work is done. The brain isn’t.'], [.2, 'Everyday problems move in.'], [.5, 'One by one, it works them out.'], [.8, 'Three of them became real apps.']];
+  let mindGeo = null;
+  if (mind && motion) {
+    const line = cls => {
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('pathLength', '1'); p.setAttribute('class', cls); mindEls.threads.append(p); return p;
+    };
+    mindEls.thoughtLines = mindEls.thoughts.map(() => line('is-thought'));
+    mindEls.ideaLines = mindEls.ideas.map(() => line('is-idea'));
+    // The biggest fold is first in the markup; light it last so the whole brain finishes together.
+    mindEls.lit.reverse();
+    mindEls.targets = mindEls.lit.map(p => p.getAttribute('d').match(/^M([\d.]+) ([\d.]+)/).slice(1).map(Number));
+    new IntersectionObserver(([e]) => mind.classList.toggle('is-live', e.isIntersecting)).observe(mind);
+  }
+  function measureMind() {
+    const mob = small.matches, h = mindEls.pin.offsetHeight, w = mindEls.pin.offsetWidth;
+    const size = Math.min(w * (mob ? .8 : .46), h * (mob ? .5 : .76));
+    mindEls.brain.style.width = `${size.toFixed(0)}px`;
+    mindGeo = {
+      w, h, size, mob,
+      homes: mindEls.thoughts.map((el, i) => {
+        const [fx, fy] = mindHomes[mob ? 'small' : 'wide'][i], half = el.offsetWidth / 2 + 14;
+        return [clamp(fx * w, half, w - half), fy * h];
+      }),
+      ideas: mindEls.ideas.map(el => [el.offsetLeft + el.offsetWidth / 2 + el.parentElement.offsetLeft, el.offsetTop + el.parentElement.offsetTop])
+    };
+  }
+  function updateMind() {
+    const r = mind.getBoundingClientRect();
+    if (!mindGeo || r.top > vh || r.bottom < 0) return;
+    const p = progress(mind), { w, h, size, mob, homes, ideas } = mindGeo;
+    const span = (a, b) => smooth(clamp((p - a) / (b - a)));
+    const pull = ease(clamp(p / .24)), out = span(.8, .9);
+    // Start deep inside the folds, pull back to the whole brain, then lift it to make room for the apps.
+    const scale = lerp(mob ? 4.4 : 3.4, 1, pull) * lerp(1, mob ? .84 : .7, out);
+    const cx = w / 2, cy = h * lerp(mob ? .46 : .48, mob ? .32 : .34, out);
+    mindEls.pin.style.setProperty('--head', (1 - span(.05, .14)).toFixed(3));
+    mindEls.pin.style.setProperty('--spark', (span(.76, .82) - .55 * span(.84, .94)).toFixed(3));
+    mindEls.pin.style.setProperty('--cy', `${cy.toFixed(1)}px`);
+    mindEls.brain.style.opacity = lerp(.2, 1, span(.06, .22)).toFixed(3);
+    mindEls.brain.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px) translate(-50%, -50%) scale(${scale.toFixed(4)})`;
+    const k = size / 400 * scale;
+    mindEls.thoughts.forEach((el, i) => {
+      const show = span(.2 + i * .03, .25 + i * .03);
+      const t = ease(clamp((p - .5 - i * .028) / .1));
+      const [x0, y0] = homes[i], [bx, by] = mindEls.targets[i];
+      const x2 = cx + (bx - 200) * k, y2 = cy + (by - 160) * k;
+      // Bend each thread sideways, alternating direction, so the set reads as a tangle.
+      const bend = (i % 2 ? 1 : -1) * .32;
+      const x1 = (x0 + x2) / 2 - (y2 - y0) * bend, y1 = (y0 + y2) / 2 + (x2 - x0) * bend;
+      const q = (a, b, c) => (1 - t) ** 2 * a + 2 * (1 - t) * t * b + t * t * c;
+      const x = q(x0, x1, x2), y = q(y0, y1, y2);
+      el.style.opacity = (show * (1 - clamp((t - .6) / .4))).toFixed(3);
+      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%) rotate(${((i % 2 ? 3 : -3) * (1 - t)).toFixed(2)}deg) scale(${(lerp(.7, 1, show) * lerp(1, .25, t)).toFixed(3)})`;
+      const thread = mindEls.thoughtLines[i];
+      thread.setAttribute('d', `M${x2.toFixed(1)} ${y2.toFixed(1)}Q${lerp(x1, x2, t).toFixed(1)} ${lerp(y1, y2, t).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`);
+      thread.style.strokeDashoffset = (1 - show).toFixed(3);
+      thread.style.opacity = t > .98 || show < .01 ? 0 : 1;
+      mindEls.lit[i].style.opacity = clamp((t - .75) / .25).toFixed(3);
+    });
+    mindEls.ideas.forEach((el, i) => {
+      const s = span(.82 + i * .025, .9 + i * .025), [x, y] = ideas[i];
+      el.style.opacity = s.toFixed(3);
+      el.style.visibility = s > .02 ? 'visible' : 'hidden';
+      el.style.transform = `translate(${((cx - x) * (1 - s) * .8).toFixed(1)}px, ${((cy - y) * (1 - s) * .8).toFixed(1)}px) scale(${lerp(.3, 1, s).toFixed(3)})`;
+      const sx = cx + (x - cx) * .12, sy = cy + 82 * k, thread = mindEls.ideaLines[i];
+      thread.setAttribute('d', `M${sx.toFixed(1)} ${sy.toFixed(1)}C${sx.toFixed(1)} ${lerp(sy, y, .7).toFixed(1)} ${x.toFixed(1)} ${lerp(sy, y, .3).toFixed(1)} ${x.toFixed(1)} ${(y - 8).toFixed(1)}`);
+      thread.style.strokeDashoffset = (1 - s).toFixed(3);
+      thread.style.opacity = s < .01 ? 0 : 1;
+    });
+    // 18:04 → 01:40, because that is when side projects happen.
+    const mins = (18 * 60 + 4 + Math.round(p * 456)) % 1440;
+    mindEls.clock.textContent = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+    const text = mindLines.filter(l => p >= l[0]).pop()[1];
+    if (mindEls.line.textContent !== text) mindEls.line.textContent = text;
+  }
+
   function updateChrome(y) {
     const docH = document.documentElement.scrollHeight - vh;
     const page = docH > 0 ? clamp(y / docH) : 0;
@@ -369,12 +459,11 @@
       chapterName.textContent = name;
       chapterNum.textContent = String(idx + 1).padStart(2, '0');
     }
-    if (services) {
-      const r = services.getBoundingClientRect();
-      const paper = r.top < vh * .5 && r.bottom > vh * .5;
-      if ((root.dataset.theme === 'paper') !== paper) {
-        if (paper) root.dataset.theme = 'paper'; else delete root.dataset.theme;
-      }
+    // Some chapters repaint the whole page while they hold the middle of the screen.
+    const holds = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top < vh * .5 && r.bottom > vh * .5; };
+    const theme = holds(services) ? 'paper' : holds(afterHours) ? 'mind' : '';
+    if ((root.dataset.theme || '') !== theme) {
+      if (theme) root.dataset.theme = theme; else delete root.dataset.theme;
     }
     if (giant) {
       const r = giant.getBoundingClientRect();
@@ -403,6 +492,7 @@
         if (impact) updateImpact();
         if (work) updateWork();
         if (pipe && pipeLen) updatePipe();
+        if (mind) updateMind();
         updateStack();
       }
       updateChrome(y);
@@ -463,7 +553,7 @@
       return work.offsetTop + x;
     }
     if (pipe && el === pipe) return pipe.offsetTop;
-    return el.getBoundingClientRect().top + (lenis ? lenis.scroll : scrollY) - (el.classList.contains('scene') ? 0 : 40);
+    return el.getBoundingClientRect().top + (lenis ? lenis.scroll : scrollY) - (el.id === 'side-projects' || el.classList.contains('scene') ? 0 : el.classList.contains('side-card') ? 140 : 40);
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');

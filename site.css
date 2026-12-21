@@ -6,6 +6,7 @@
 
 @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-variable.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url("assets/fonts/caveat-500.ttf") format("truetype"); font-weight: 500; font-display: swap; }
 
 :root {
   --ink: #070b14;
@@ -34,6 +35,16 @@ html[data-theme="paper"] {
   --muted: #4c5b6e;
   --line: rgb(11 18 32 / .14);
   --card: rgb(11 18 32 / .04);
+}
+/* After hours happens inside a head at night: wine-dark, blush lines, and yellow for an idea. */
+html[data-theme="mind"] {
+  --bg: #240d19;
+  --ink-2: #34152a;
+  --fg: #ffefe9;
+  --muted: #cfa7a8;
+  --mint: #ff9e8f;
+  --line: rgb(255 190 178 / .17);
+  --card: rgb(255 170 155 / .055);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -81,6 +92,7 @@ html[data-theme="paper"] .eyebrow { color: var(--mint-deep); }
   opacity: .35;
 }
 html[data-theme="paper"] .backdrop-glow { opacity: .35; }
+html[data-theme="mind"] .backdrop-glow { opacity: 0; }
 .grain {
   position: fixed; inset: -50%; z-index: 150; pointer-events: none; opacity: .06;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -175,6 +187,7 @@ html[data-theme="paper"] .nav-chapter-num { color: var(--mint-deep); }
 .motion .scene-hero { height: 420vh; }
 .motion .scene-impact { height: 560vh; }
 .motion .scene-pipeline { height: 460vh; }
+.motion .scene-mind { height: 520vh; }
 /* .scene-work height is set by JS from the reel width. */
 
 .section { position: relative; padding: clamp(96px, 16vh, 180px) var(--pad); }
@@ -467,6 +480,48 @@ html:not(.motion) .pipe-node { border-color: rgb(94 234 212 / .4); }
 /* ==========================================================================
    SCENE 8 — After hours
    ========================================================================== */
+.scene-mind { --blush: #ff9e8f; --idea: #ffd66b; }
+.mind-head { justify-items: center; text-align: center; margin: 0 auto; }
+.motion .mind-head { position: absolute; inset: 0; max-width: none; padding: 80px var(--pad) 100px; align-content: center; opacity: var(--head, 1); transform: translateY(calc((1 - var(--head, 1)) * -12vh)); pointer-events: none; }
+.mind-head > p:last-child { color: var(--fg); }
+.mind-brain { display: block; width: min(420px, 80vw); overflow: visible; fill: none; stroke: var(--blush); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.motion .mind-brain { position: absolute; left: 0; top: 0; }
+.mind-shell { fill: #3a1626; }
+.mind-folds { fill: #4f2033; fill-rule: evenodd; }
+.mind-lit path { opacity: 0; fill: rgb(255 214 107 / .13); stroke: var(--idea); stroke-width: 2.6; }
+.mind-pulses path { stroke: #fff3d6; stroke-width: 3; stroke-dasharray: .035 .965; stroke-dashoffset: 1; opacity: 0; }
+.scene-mind.is-live .mind-pulses path { opacity: .9; animation: synapse 7s linear infinite; }
+.scene-mind.is-live .mind-pulses path:nth-child(2) { animation-duration: 5s; animation-delay: -2s; }
+.scene-mind.is-live .mind-pulses path:nth-child(3) { animation-duration: 4s; animation-direction: reverse; }
+.scene-mind.is-live .mind-pulses path:nth-child(4) { animation-duration: 4.6s; animation-delay: -1s; }
+.scene-mind.is-live .mind-pulses path:nth-child(5) { animation-duration: 3.8s; animation-direction: reverse; }
+@keyframes synapse { to { stroke-dashoffset: 0; } }
+.mind-glow { position: absolute; left: 50%; top: var(--cy, 40%); width: 130vmin; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgb(255 214 107 / .3), rgb(255 158 143 / .12) 50%, transparent); opacity: calc(.25 + var(--spark, 0) * .75); scale: calc(.8 + var(--spark, 0) * .3); }
+.mind-threads { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; pointer-events: none; }
+.mind-threads path { stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; }
+.mind-threads .is-thought { stroke: rgb(255 158 143 / .5); }
+.mind-threads .is-idea { stroke: var(--idea); stroke-width: 2; }
+.mind-thought { position: absolute; left: 0; top: 0; width: max-content; max-width: 230px; opacity: 0; font: 500 clamp(24px, 2vw, 32px)/1.05 "Caveat", cursive; text-align: center; color: #ffefe9; }
+.mind-thought span { display: block; padding: 8px 12px; background: radial-gradient(closest-side, #240d19 55%, transparent); }
+.scene-mind.is-live .mind-thought span { animation: drift 5s ease-in-out infinite alternate; }
+.scene-mind.is-live .mind-thought:nth-child(even) span { animation-duration: 6.4s; animation-delay: -3s; }
+@keyframes drift { from { transform: translate(-4px, 5px); } to { transform: translate(5px, -6px); } }
+.mind-ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.motion .mind-ideas { position: absolute; left: 50%; top: 65%; width: min(860px, calc(100% - 32px)); margin-left: calc(min(860px, 100% - 32px) / -2); }
+.mind-idea { display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; text-decoration: none; }
+.motion .mind-idea { visibility: hidden; opacity: 0; }
+.mind-idea img { width: 64px; height: 64px; border-radius: 16px; transition: transform .4s var(--ease); }
+.mind-idea:hover img { transform: translateY(-5px); }
+.mind-idea strong { margin-top: 6px; font: 600 clamp(19px, 1.9vw, 26px)/1.1 var(--display); letter-spacing: -.02em; }
+.mind-idea span { font-size: 15px; line-height: 1.35; color: var(--muted); }
+.mind-caption { position: absolute; left: 0; right: 0; bottom: 30px; display: flex; justify-content: center; align-items: baseline; gap: 14px; padding: 0 var(--pad); font-size: 15px; }
+.mind-caption time { font: 600 15px var(--display); font-variant-numeric: tabular-nums; color: var(--idea); }
+.side-body { padding-top: clamp(56px, 9vh, 110px); }
+.side-itch { font: 500 27px/1.1 "Caveat", cursive; }
+html[data-theme="mind"] .dock { background: #34152a; }
+html[data-theme="mind"] .side-card:hover { border-color: rgb(255 158 143 / .5); }
+html:not(.motion) :is(.mind-thoughts, .mind-threads, .mind-caption, .mind-glow) { display: none; }
+html:not(.motion) .scene-mind .pin { display: grid; justify-items: center; gap: 40px; padding-inline: var(--pad); padding-bottom: 0; }
 .side-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; perspective: 1200px; }
 .side-card { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: 28px; border: 1px solid var(--line); background: var(--card); transform-style: preserve-3d; transform: rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg)); transition: transform .5s var(--ease), border-color .4s; }
 .side-card:hover { border-color: rgb(94 234 212 / .45); }
@@ -474,9 +529,13 @@ html:not(.motion) .pipe-node { border-color: rgb(94 234 212 / .4); }
 .side-icon { width: 56px; height: 56px; border-radius: 14px; }
 .side-tag { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mint); }
 .side-card h3 { font-size: 40px; }
-.side-card > p:not(.side-tag) { color: var(--muted); }
+.side-card > p:not(.side-tag, .side-itch) { color: var(--muted); }
 .side-card .link-arrow, .side-links { margin-top: auto; }
 .side-links { display: flex; gap: 22px; flex-wrap: wrap; }
+/* The three apps share a row; the video sits under them as one wide card. */
+.side-video { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto auto 1fr; column-gap: 40px; }
+.side-video > :is(.video-facade, .video-frame) { grid-column: 2; grid-row: 1 / -1; }
+.side-video .link-arrow { align-self: end; justify-self: start; }
 .video-facade { position: relative; padding: 0; border: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #000; }
 .video-facade img { width: 100%; height: 100%; object-fit: cover; opacity: .75; transition: transform .8s var(--ease), opacity .4s; }
 .video-facade:hover img { transform: scale(1.05); opacity: .95; }
@@ -579,8 +638,7 @@ html:not(.motion) .contact-giant .ch { transform: none; opacity: 1; }
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .cloud-grid { grid-template-columns: 1fr 1fr; }
-  .side-grid { grid-template-columns: 1fr 1fr; }
-  .side-video { grid-column: span 2; }
+  .side-grid { grid-template-columns: 1fr; }
   .work-card { grid-template-columns: 1fr; grid-template-rows: 40% 1fr; }
 }
 @media (max-width: 900px) {
@@ -634,6 +692,11 @@ html:not(.motion) .contact-giant .ch { transform: none; opacity: 1; }
   .pipe-console { min-height: 84px; padding: 12px 16px; }
   .pipe-desc { font-size: 14px; }
 
+  .mind-thought { max-width: 165px; font-size: 22px; }
+  .motion .mind-ideas { top: 57%; gap: 8px; }
+  .mind-idea span { font-size: 13px; }
+  .mind-caption { bottom: 88px; font-size: 14px; gap: 10px; }
+
   .xp-row { grid-template-columns: 1fr; gap: 10px; padding: 26px 0; }
   .contact-grid { grid-template-columns: 1fr; }
   .contact-giant { font-size: 20vw; }
@@ -643,11 +706,15 @@ html:not(.motion) .contact-giant .ch { transform: none; opacity: 1; }
 }
 @media (max-width: 640px) {
   .cloud-grid, .side-grid { grid-template-columns: 1fr; }
-  .side-video { grid-column: auto; }
+  .side-video { display: flex; }
   .field-row { grid-template-columns: 1fr; }
   .section-head > p:last-child, .services-head > p:last-child, .work-intro > p:not(.eyebrow), .impact-item div p { font-size: 16px; }
   .manifesto-text { font-size: 7.4vw; }
   .drawer-panel { padding: 22px 18px; }
+}
+@media (max-height: 740px) and (max-width: 900px) {
+  .mind-thought { max-width: 160px; font-size: 18px; line-height: 1; }
+  .mind-thought span { padding: 4px 8px; }
 }
 @media (max-height: 760px) and (min-width: 901px) {
   .pipe-node span { display: none; }

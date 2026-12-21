@@ -21,7 +21,7 @@ Open http://localhost:8000. No build step is required.
 The main page (`index.html`) is a scroll-scene experience built on one stylesheet and one script:
 
 - `site.css`: all styles for the main page. Pinned scenes read a single `--p`/`--a` custom property written by JS.
-- `site.js`: smooth scroll (Lenis), pinned scenes (hero → manifesto, impact numbers, horizontal work reel, stacking service cards, scroll-drawn delivery pipeline), chapter indicator, theme switch, cursor, marquee, brief drawer and form submission.
+- `site.js`: smooth scroll (Lenis), pinned scenes (hero → manifesto, impact numbers, horizontal work reel, stacking service cards, scroll-drawn delivery pipeline, the “after hours” mind scene that leads into the side projects), chapter indicator, theme switch, cursor, marquee, brief drawer and form submission.
 - `assets/vendor/lenis.min.js`: Lenis 1.3.30 smooth scrolling (MIT, see `assets/vendor/lenis-LICENSE.txt`).
 
 Everything degrades to a static, readable page with reduced-motion settings or without JavaScript.
