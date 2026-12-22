@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- Editable source of Ahsan-Nawaz-DevOps-Resume.pdf. Print to PDF from Chrome (A4, no headers/footers) and keep it at two pages. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Ahsan Nawaz - DevOps Resume</title>
+<style>
+@page { size: A4; margin: 57px 60px 50px; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 13.33px/18.4px "Liberation Sans", Arial, sans-serif; color: #1d2430; }
+h1 { font-size: 33.33px; line-height: 38px; margin: 0; color: #162639; }
+.title { font-weight: 700; font-size: 14.66px; margin: 7px 0 5px; color: #162639; }
+.sub, .date { font-size: 12px; color: #4a5361; }
+.sub { line-height: 18.4px; }
+a { color: inherit; text-decoration: none; }
+h2 { font-size: 14.66px; line-height: 18px; letter-spacing: .6px; margin: 14px 0 10px; padding-bottom: 4px; border-bottom: 1px solid #162639; color: #162639; text-transform: uppercase; break-after: avoid; }
+p { margin: 0 0 3px; }
+h3 { font-size: 13.73px; line-height: 18.4px; margin: 9px 0 0; display: flex; justify-content: space-between; align-items: baseline; break-after: avoid; }
+h2 + h3 { margin-top: 0; }
+h3 .date { font-weight: 400; }
+ul { margin: 1px 0 0; padding-left: 17px; }
+li { margin-bottom: 2px; }
+li::marker { color: #162639; }
+.page2 { break-before: page; margin-top: 0; }
+.edu { display: flex; justify-content: space-between; margin: 0; }
+.edu + p { margin-bottom: 6px; }
+</style></head><body>
+<h1>AHSAN NAWAZ</h1>
+<div class="title">MULTI-CLOUD &amp; DEVOPS ENGINEER</div>
+<div class="sub">Karachi, Pakistan (UTC+5)&nbsp; |&nbsp; +92 332 888 9799&nbsp; |&nbsp; productsbyahsan@gmail.com</div>
+<div class="sub"><a href="https://linkedin.com/in/ahsannz">linkedin.com/in/ahsannz</a>&nbsp; |&nbsp; <a href="https://github.com/ahsan2000">github.com/ahsan2000</a>&nbsp; |&nbsp; <a href="https://ahsan2000.github.io/portfolio/">ahsan2000.github.io/portfolio</a>&nbsp; |&nbsp; Open to remote &amp; relocation</div>
+
+<h2>Professional Summary</h2>
+<p>DevOps engineer with 5+ years of hands-on production work, most of it in banking. I currently look after the infrastructure behind a digital banking app and built the Azure platform for the bank's live AI chatbot. I've also set up disaster recovery with a standby Kubernetes cluster and tested failover end to end. Before that, I ran Kubernetes clusters of 150+ nodes and automated releases for client applications on AWS. I'm most comfortable with Kubernetes, Terraform, Ansible, CI/CD and monitoring, across AWS, Azure and GCP.</p>
+
+<h2>Technical Skills</h2>
+<p><b>Cloud:</b> AWS (EC2, EKS, ECS, S3, RDS, IAM, Route 53), Azure (AKS, App Service, VMs, Log Analytics, private networking), Google Cloud (GKE)</p>
+<p><b>Kubernetes &amp; containers:</b> Kubernetes, Docker, Docker Swarm, Helm, NGINX Ingress, MetalLB, Longhorn</p>
+<p><b>IaC &amp; CI/CD:</b> Terraform, Ansible, AWS CDK, CloudFormation, Jenkins, GitLab CI, Bitbucket Pipelines, Argo CD, GitOps</p>
+<p><b>Reliability:</b> Linux, Windows Server, DNS, networking, disaster recovery, database replication, backup and restore testing, production troubleshooting</p>
+<p><b>Observability:</b> Prometheus, Grafana, ELK/EFK, Azure Log Analytics, dashboards and alerting</p>
+<p><b>Security:</b> SonarQube, Trivy, pipeline security gates, least-privilege IAM, HTTPS/TLS</p>
+<p><b>Scripting &amp; testing:</b> Python, Bash, PowerShell, Windows Batch, Playwright</p>
+<p><b>Data, messaging &amp; AI:</b> PostgreSQL, MySQL, MongoDB, Redis, KeyDB, Kafka, RabbitMQ, Microsoft Foundry, RAG, Ollama</p>
+
+<h2>Professional Experience</h2>
+<h3>Bank AL Habib Limited | DevOps Engineer <span class="date">May 2025 – Present</span></h3>
+<div class="sub">Karachi, Pakistan</div>
+<ul>
+<li>Designed the Kubernetes setup for the AL Habib Digital banking app's microservices, with ELK for logs, RabbitMQ for queues and KeyDB as the backend cache.</li>
+<li>Handle production releases and hotfixes for the digital app, and supported its move from the bank's legacy app.</li>
+<li>Built the Azure infrastructure for DigiMate, the bank's live AI chatbot: AKS, VMs, App Service, MongoDB and Redis clusters, Kafka, Log Analytics and private networking. Kept the chatbot and banking backends isolated and set up HTTPS/TLS.</li>
+<li>Set up RAG and model deployments in Microsoft Foundry for the chatbot.</li>
+<li>Set up a standby Kubernetes cluster with database replication for disaster recovery, then ran failover tests to confirm connectivity, login and transactions still worked.</li>
+<li>Installed NGINX Ingress, MetalLB, Prometheus and Longhorn with Helm, and added Grafana dashboards and alerts. Brought in GitOps for staging with GitLab and Argo CD, so a committed image tag rolls out to the cluster on its own.</li>
+<li>Restored worker-node connectivity by correcting the private-network DNS configuration, and regularly help teammates work through production issues.</li>
+</ul>
+
+<h3 class="page2">TekRevol | DevOps Engineer <span class="date">May 2024 – May 2025</span></h3>
+<div class="sub">Karachi, Pakistan</div>
+<ul>
+<li>Provisioned client production environments on AWS with Terraform, including EC2, load balancers and S3.</li>
+<li>Replaced the manual release process for the company website with a Jenkins pipeline that stores build artifacts in S3 and deploys them to EC2 with Ansible.</li>
+<li>Scheduled nightly MongoDB and PostgreSQL backups to S3, and tested restores for those databases and for Amazon RDS. Also set up database servers, users and migrations.</li>
+<li>Added SonarQube and Trivy checks to staging pipelines so builds with known vulnerabilities couldn't ship, and tightened AWS IAM to least-privilege access.</li>
+</ul>
+<h3>Teresol Pvt. Ltd. | DevOps Engineer <span class="date">Aug 2023 – May 2024</span></h3>
+<div class="sub">Karachi, Pakistan · Vendor supporting Bank AL Habib</div>
+<ul>
+<li>Ran multiple production Kubernetes clusters totalling 150+ nodes, covering application deployments and day-to-day troubleshooting.</li>
+<li>Automated microservice deployments with Ansible.</li>
+<li>Maintained Docker Swarm services and tracked down workload issues using ELK/EFK logs and Grafana dashboards.</li>
+</ul>
+<h3>Q-Solutions | DevOps Engineer <span class="date">Mar 2023 – Aug 2023</span></h3>
+<div class="sub">Karachi, Pakistan</div>
+<ul>
+<li>Built Jenkins CI/CD pipelines with Ansible deployments, SonarQube scans and Playwright tests.</li>
+<li>Managed Linux and Windows servers, EC2, RDS, DNS/CDN and MySQL, and deployed Node.js, Next.js and .NET apps on EC2 and IIS.</li>
+<li>Wrote a Python script that posts Jenkins build notifications to Discord, and troubleshot deployment and server failures.</li>
+</ul>
+<h3>TrioTech Systems | Automation Engineer <span class="date">Feb 2022 – Mar 2023</span></h3>
+<div class="sub">Karachi, Pakistan (Remote)</div>
+<ul>
+<li>Managed a client's Amazon EKS cluster and built Jenkins pipelines for delivery to servers and AWS.</li>
+<li>Automated AWS provisioning with CloudFormation and CDK, plus .NET build, Docker image and ECS deployment steps using Bash, Batch and PowerShell.</li>
+<li>Built a Python tool that pulled blockchain data into Excel for analysis.</li>
+</ul>
+
+<h2>DevOps Project</h2>
+<h3>GKE Production Environment | Freelance</h3>
+<ul>
+<li>Deployed a microservices production environment on an existing Google Kubernetes Engine cluster, and set up DNS, ingress and frontend-to-backend connectivity.</li>
+</ul>
+
+<h2>Beyond DevOps: Apps I Build</h2>
+<p>DevOps is my main work, but I can also take an app from idea to release. I built these three for Android myself, using Kotlin Multiplatform.</p>
+<ul>
+<li><b>OneView</b> (<a href="https://oneviewportfolio.com/">oneviewportfolio.com</a>): keeps Pakistani stocks, mutual funds and pensions in one place, stored on your phone. I also launched its website and set up hosting, DNS and SSL. Coming to Google Play.</li>
+<li><b>SkipFlow</b> (<a href="https://github.com/ahsan2000/SkipFlow">github.com/ahsan2000/SkipFlow</a>): taps the Skip ad button in YouTube and YouTube Music for you, handy when your hands are full. Free to download from GitHub.</li>
+<li><b>Deenritm</b> (<a href="https://ahsan2000.github.io/deenritm_webpage/">ahsan2000.github.io/deenritm_webpage</a>): plans your day around the five daily prayers and moves tasks that clash with them. Works offline and is now in testing on Google Play.</li>
+</ul>
+
+<h2>Education</h2>
+<div class="edu"><b>MS, Data Engineering and Information Management</b><span class="date">Feb 2024 – Dec 2025</span></div>
+<p>NED University of Engineering and Technology</p>
+<div class="edu"><b>BS, Computer Software Engineering</b><span class="date">Oct 2018 – Feb 2023</span></div>
+<p>Hamdard University</p>
+</body></html>
