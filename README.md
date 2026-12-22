@@ -26,7 +26,7 @@ The main page (`index.html`) is a scroll-scene experience built on one styleshee
 
 Everything degrades to a static, readable page with reduced-motion settings or without JavaScript.
 
-`upwork.html` and `thank-you.html` still use the earlier stylesheets and scripts (`styles.css`, `devops-theme.css`, `cinematic.*`, `scene-scroll.*`, `page-mascot.js`, etc.), so keep those files until those pages are migrated.
+`upwork.html` is generated from `index.html` by `python3 scripts/build-upwork.py`. It keeps everything on Upwork: no email form, résumé PDF, or other contact links. Rerun the script after editing `index.html`. `thank-you.html` also uses `site.css`.
 
 ## Contact form
 
@@ -40,9 +40,9 @@ Commit and push `.nojekyll` with the site updates, then check that the GitHub Pa
 
 ## Attribution and license
 
-The main page’s scroll-scene design is original to this portfolio. `upwork.html` still uses the earlier cinematic layout, which adapted the supplied Renando portfolio reference to Ahsan’s own content and assets.
+The main page’s scroll-scene design is original to this portfolio.
 
-The fox sprites are from Koboyo page-mascot by Kamran Ahmed. Their MIT license is preserved in `assets/page-mascot-LICENSE.txt`. Tool icon sources are documented in `assets/tools/README.md`.
+Tool icon sources are documented in `assets/tools/README.md`.
 
 This portfolio is licensed under the [Apache License 2.0](LICENSE).
 
