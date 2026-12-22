@@ -40,13 +40,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261009-navy-teal-v2">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261009-navy-teal-v2">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=20261009-navy-teal-v2">
-  <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+  <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!matchMedia('(max-height: 520px)').matches)document.documentElement.classList.add('motion')</script>
   <link rel="preload" href="assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/ahsan-rim-1254.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="site.css?v=20261222-fixes">
+  <link rel="preload" as="image" type="image/webp" href="assets/ahsan-rim-800.webp" imagesrcset="assets/ahsan-rim-480.webp 480w, assets/ahsan-rim-800.webp 800w, assets/ahsan-rim-1254.webp 1254w" imagesizes="(max-width: 760px) 70vw, 40vw">
+  <link rel="stylesheet" href="site.css?v=20261222-responsive">
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="site.js?v=20261221-mind" defer></script>
+  <script src="site.js?v=20261222-responsive" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to selected work</a>

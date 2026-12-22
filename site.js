@@ -241,9 +241,10 @@
     const tyEnd = (mob ? 72 : 84) - D * .03 - vh / 2 + D / 2;
     heroPin.style.setProperty('--k', lerp(k0, D / S, a).toFixed(4));
     heroPin.style.setProperty('--ty', `${(tyEnd * a).toFixed(1)}px`);
+    // Desktop softens the photo under the giant name; phones keep it sharp because the name sits lower.
     const focus = smooth(clamp(a / .3));
-    heroPin.style.setProperty('--blur', `${(6 * (1 - focus)).toFixed(2)}px`);
-    heroPin.style.setProperty('--dim', (.78 + .22 * focus).toFixed(3));
+    heroPin.style.setProperty('--blur', `${(mob ? 0 : 6 * (1 - focus)).toFixed(2)}px`);
+    heroPin.style.setProperty('--dim', ((mob ? .92 : .78) + (mob ? .08 : .22) * focus).toFixed(3));
     heroPin.style.setProperty('--out', smooth(clamp((p - .9) / .1)).toFixed(4));
     const b = clamp((p - .4) / .46);
     const on = Math.round(b * words.length);
@@ -714,6 +715,13 @@
   }
 
   /* ---------- Boot ---------- */
+  // Pinned scenes need height: very short screens (a phone on its side) get the static layout.
+  // The choice is made in <head> before first paint, so reload if a rotation flips it.
+  const shortScreen = matchMedia('(max-height: 520px)');
+  shortScreen.addEventListener?.('change', () => {
+    const want = !matchMedia('(prefers-reduced-motion: reduce)').matches && !shortScreen.matches;
+    if (want !== motion) location.reload();
+  });
   let resizeTimer = 0;
   addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { measure(); lenis?.resize(); }, 120); });
   small.addEventListener?.('change', measure);

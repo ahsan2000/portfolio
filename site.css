@@ -6,7 +6,7 @@
 
 @font-face { font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin-variable.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Caveat"; src: url("assets/fonts/caveat-500.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url("assets/fonts/caveat-500-latin.woff2") format("woff2"), url("assets/fonts/caveat-500.ttf") format("truetype"); font-weight: 500; font-display: swap; }
 
 :root {
   --ink: #070b14;
@@ -97,7 +97,7 @@ html[data-theme="mind"] .backdrop-glow { opacity: 0; }
   position: fixed; inset: -50%; z-index: 150; pointer-events: none; opacity: .06;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.motion .grain { animation: grain 1s steps(4) infinite; }
+@media (min-width: 901px) and (pointer: fine) { .motion .grain { animation: grain 1s steps(4) infinite; } }
 @keyframes grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-4%, 3%); } 50% { transform: translate(3%, -5%); } 75% { transform: translate(-2%, -3%); } }
 
 /* ---------- Cursor (fine pointers only) ---------- */
@@ -286,7 +286,7 @@ html[data-theme="paper"] .nav-chapter-num { color: var(--mint-deep); }
 .hero-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: .06em; color: var(--muted); opacity: calc(1 - var(--a) * 2.5); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 0 rgb(94 234 212 / .6); animation: dotpulse 2s infinite; }
 @keyframes dotpulse { 70% { box-shadow: 0 0 0 10px rgb(94 234 212 / 0); } 100% { box-shadow: 0 0 0 0 rgb(94 234 212 / 0); } }
-.hero-name { align-self: center; display: grid; font-size: clamp(84px, 20.5vw, 360px); font-weight: 700; letter-spacing: -.06em; line-height: .8; text-transform: uppercase; color: #fff; text-shadow: 0 10px 50px rgb(7 11 20 / .45); }
+.hero-name { align-self: center; display: grid; font-size: clamp(64px, min(20.5vw, 31vh), 360px); font-weight: 700; letter-spacing: -.06em; line-height: .8; text-transform: uppercase; color: #fff; text-shadow: 0 10px 50px rgb(7 11 20 / .45); }
 .hero-row { display: block; white-space: nowrap; }
 .hero-row-2 { justify-self: end; }
 .ch { display: inline-block; will-change: transform; }
@@ -574,8 +574,14 @@ html:not(.motion) .contact-giant .ch { transform: none; opacity: 1; }
 .contact-platforms a { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 500; transition: border-color .3s, background-color .3s; }
 .contact-platforms a:hover { border-color: var(--mint); background: rgb(94 234 212 / .06); }
 .contact-platforms img { height: 20px; width: auto; }
-.contact-platforms .logo-invert { filter: brightness(0) invert(1); }
+.contact-platforms .logo-invert, .upwork-card .logo-invert { filter: brightness(0) invert(1); }
 
+/* Upwork edition: a single on-platform call to action instead of the email form. */
+.upwork-card { display: grid; gap: 18px; justify-items: start; padding: clamp(28px, 4vw, 52px); border-radius: 28px; background: var(--ink-2); border: 1px solid var(--line); }
+.upwork-card img { width: 44px; height: 44px; }
+.upwork-card h3 { font-size: clamp(30px, 3.4vw, 52px); }
+.upwork-card > p:not(.eyebrow) { color: var(--muted); max-width: 460px; }
+a.stack-ask, a.dock, a.nav-cta { text-decoration: none; }
 .brief { display: grid; gap: 22px; padding: clamp(24px, 3vw, 44px); border-radius: 28px; background: var(--ink-2); border: 1px solid var(--line); }
 .honeypot { display: none !important; }
 .chips { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -655,14 +661,12 @@ html:not(.motion) .contact-giant .ch { transform: none; opacity: 1; }
   .menu { grid-template-columns: 1fr; align-content: end; }
 
   .hero-foot { grid-template-columns: 1fr; gap: 14px; }
+  /* Phones: the name sits low, over the shoulders, so the face stays visible and sharp. */
+  .motion .hero-name { align-self: end; margin-bottom: 18px; }
+  .motion .hero-status { display: none; }
   .hero-scroll { display: none; }
   .hero-proof { justify-self: start; text-align: left; }
   .hero-name { font-size: 27vw; }
-  .hero-status-log { height: calc(1.55em * 3); }
-  .hero-status-stages { font-size: 0; gap: 3px; }
-  .hero-status-stages li { padding-top: 3px; }
-  .motion .hero-status { gap: 8px;
-    width: min(260px, 74vw); left: 50%; top: calc(50% + var(--ch, 300px) / 2 - 34px); margin-left: calc(min(260px, 74vw) / -2); font-size: 12px; }
   .motion .hero-portrait { clip-path: inset(var(--it, 26%) var(--il, 18%) var(--it, 26%) var(--il, 18%) round var(--ir, 24px)); }
 
   .impact-item { grid-template-columns: 1fr; align-content: center; gap: 24px; }
@@ -685,16 +689,19 @@ html:not(.motion) .contact-giant .ch { transform: none; opacity: 1; }
   .services-head { position: static; }
   .stack-card { top: calc(80px + var(--i) * 10px); min-height: 0; }
 
-  .scene-pipeline .pin { padding-top: 88px; gap: 2vh; }
+  .scene-pipeline .pin { padding: 84px var(--pad) 20px; gap: 14px; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .pipe-head h2 { font-size: clamp(36px, 6.5vh, 56px); }
   .pipe-nodes { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 2vh 14px; }
   .pipe-nodes .pipe-node:nth-child(1) { grid-area: 1 / 1; } .pipe-nodes .pipe-node:nth-child(2) { grid-area: 1 / 2; }
   .pipe-nodes .pipe-node:nth-child(3) { grid-area: 2 / 2; } .pipe-nodes .pipe-node:nth-child(4) { grid-area: 2 / 1; }
   .pipe-nodes .pipe-node:nth-child(5) { grid-area: 3 / 1; } .pipe-nodes .pipe-node:nth-child(6) { grid-area: 3 / 2; }
   .pipe-nodes .pipe-node:nth-child(7) { grid-area: 4 / 2; } .pipe-nodes .pipe-node:nth-child(8) { grid-area: 4 / 1; }
-  .pipe-node { padding: 12px 14px; border-radius: 14px; }
+  .pipe-node { padding: 10px 12px; border-radius: 14px; gap: 2px; }
+  .pipe-node strong { font-size: 15px; }
+  .pipe-node.is-current { transform: scale(1.03); }
   .pipe-node span { display: none; }
-  .pipe-console { min-height: 84px; padding: 12px 16px; }
-  .pipe-desc { font-size: 14px; }
+  .pipe-console { min-height: 0; padding: 10px 14px; font-size: 13px; }
+  .pipe-desc { font-size: 13px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
   .mind-thought { max-width: 165px; font-size: 22px; }
   .motion .mind-ideas { top: 57%; gap: 8px; }
@@ -714,6 +721,14 @@ html:not(.motion) .contact-giant .ch { transform: none; opacity: 1; }
   .section-head > p:last-child, .services-head > p:last-child, .work-intro > p:not(.eyebrow), .impact-item div p { font-size: 16px; }
   .manifesto-text { font-size: 7.4vw; }
   .drawer-panel { padding: 22px 18px; }
+}
+/* Very short screens (phones on their side) use the static layout; keep it compact there. */
+@media (max-height: 520px) {
+  .impact-num, .impact-num:has(.odo) { font-size: min(34vw, 46vh); }
+  .services-head, .stack-card { position: relative; top: auto; }
+  .stack-card { min-height: 0; }
+  .hero-name { font-size: min(15vw, 26vh) !important; }
+  .section { padding-block: 72px; }
 }
 @media (max-height: 740px) and (max-width: 900px) {
   .mind-thought { max-width: 160px; font-size: 18px; line-height: 1; }
