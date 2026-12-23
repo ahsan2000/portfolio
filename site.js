@@ -143,81 +143,52 @@
     heroPin.style.setProperty('--mx', hmx.toFixed(4));
     heroPin.style.setProperty('--my', hmy.toFixed(4));
   }
-  const status = $('.hero-status');
-  if (motion && status) {
-    const log = $('.hero-status-log', status), clock = $('.hero-status-clock', status);
-    const stages = [...status.querySelectorAll('.hero-status-stages li')];
-    // Illustrative pipeline, not a claim about a real system.
-    // [kind, label, detail, seconds on the fake clock, stage index]
-    const steps = [
-      ['cmd', 'git push origin main', '', 1, 0],
-      ['job', 'build', ' · docker image', 38, 0],
-      ['job', 'test', ' · all suites passed', 52, 1],
-      ['job', 'scan', ' · trivy · 0 critical', 14, 2],
-      ['job', 'terraform plan', ' · no drift', 21, 3],
-      ['cmd', 'helm upgrade api --atomic', '', 6, 4],
-      ['job', 'rollout', ' · 3/3 pods ready', 33, 4],
-      ['live', 'live', ' · all checks healthy', 0, 5]
-    ];
-    const fmt = t => `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
-    const wait = ms => new Promise(r => setTimeout(r, ms));
-    // Only advance while the hero is on screen and the tab is visible.
-    const active = () => !document.hidden && heroA < .3 && (lenis ? lenis.scroll : scrollY) < vh * 2;
-    const hold = async ms => { await wait(ms); while (!active()) await wait(400); };
-    const setStage = (now, done) => stages.forEach((li, i) => {
-      li.classList.toggle('is-on', i < done);
-      li.classList.toggle('is-now', i === now && i >= done);
-    });
-    const addLine = cls => {
-      const line = document.createElement('p');
-      line.className = `hs-line ${cls}`;
-      line.innerHTML = '<span class="hs-ico"></span><span class="hs-text"><span></span><em></em></span><span class="hs-time"></span>';
-      log.append(line);
-      while (log.children.length > 6) log.firstElementChild.remove();
-      return line;
+  /* ---------- Hero video: silent preview, full version with sound on click ---------- */
+  const heroVideo = $('.hero-video'), videoDialog = $('#video-dialog');
+  const preview = heroVideo && $('.hero-video-loop', heroVideo);
+  let syncPreview = () => {};
+  if (motion && preview) {
+    const toggle = $('.hero-video-toggle', heroVideo);
+    const wide = matchMedia('(min-width: 901px)');
+    let paused = Boolean(navigator.connection?.saveData), ready = false;
+    // Play only while the card is on screen; the file is not fetched on phones or with data saver on.
+    syncPreview = () => {
+      const off = heroA > .33;
+      heroVideo.classList.toggle('is-off', off);
+      if (!ready) return;
+      if (wide.matches && !paused && !off && !document.hidden && !videoDialog?.open) {
+        if (!preview.src) preview.src = preview.dataset.src;
+        if (preview.paused) preview.play().catch(() => {});
+      } else if (!preview.paused) preview.pause();
     };
-    async function run() {
-      for (;;) {
-        status.className = 'hero-status is-reset';
-        await wait(450);
-        log.textContent = ''; clock.textContent = fmt(0); setStage(-1, 0);
-        status.className = 'hero-status';
-        let elapsed = 0;
-        for (let s = 0; s < steps.length; s++) {
-          const [kind, label, detail, secs, stage] = steps[s];
-          await hold(kind === 'cmd' ? 550 : 260);
-          const line = addLine(kind === 'live' ? 'is-live' : kind === 'cmd' ? 'is-cmd is-typing' : 'is-run');
-          const main = line.querySelector('.hs-text span'), em = line.querySelector('em');
-          if (kind === 'live') {
-            setStage(-1, 5); status.className = 'hero-status is-live';
-            main.textContent = label; em.textContent = detail;
-            await hold(4200);
-            break;
-          }
-          setStage(stage, stage);
-          if (kind === 'cmd') {
-            for (let n = 1; n <= label.length; n++) { main.textContent = label.slice(0, n); await wait(28 + Math.random() * 34); }
-            line.classList.remove('is-typing');
-            await hold(320);
-            line.className = 'hs-line is-run';
-          } else {
-            main.textContent = label; em.textContent = ' …';
-          }
-          // Spin while the fake clock runs through the job's duration.
-          const t0 = performance.now(), dur = 650 + secs * 18;
-          for (let f = 0; f < 1; f = Math.min(1, (performance.now() - t0) / dur)) {
-            clock.textContent = fmt(Math.round(elapsed + secs * f));
-            await wait(60);
-          }
-          elapsed += secs; clock.textContent = fmt(elapsed);
-          em.textContent = detail;
-          line.querySelector('.hs-time').textContent = `${secs}s`;
-          line.className = 'hs-line is-ok';
-          if (steps[s + 1][4] !== stage) setStage(-1, stage + 1);
-        }
-      }
-    }
-    setTimeout(run, 1500);
+    const label = () => {
+      toggle.classList.toggle('is-paused', paused);
+      toggle.setAttribute('aria-label', paused ? 'Play preview' : 'Pause preview');
+    };
+    toggle.hidden = false; label();
+    toggle.addEventListener('click', () => { paused = !paused; label(); syncPreview(); });
+    document.addEventListener('visibilitychange', () => syncPreview());
+    wide.addEventListener('change', () => syncPreview());
+    const start = () => { ready = true; syncPreview(); };
+    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+  }
+  if (videoDialog?.showModal) {
+    const full = $('video', videoDialog);
+    document.addEventListener('click', e => {
+      const opener = e.target.closest('[data-open-video]');
+      if (!opener || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      if (!full.src) full.src = opener.href;
+      videoDialog.showModal();
+      lenis?.stop();
+      syncPreview();
+      full.currentTime = 0;
+      full.play().catch(() => {});
+    });
+    videoDialog.addEventListener('click', e => {
+      if (e.target === videoDialog || e.target.closest('.video-dialog-close')) videoDialog.close();
+    });
+    videoDialog.addEventListener('close', () => { full.pause(); lenis?.start(); syncPreview(); });
   }
 
   function updateHero() {
@@ -229,6 +200,7 @@
     const S = Math.max(vw, vh);
     const k0 = Math.max(w0, h0) / S * 1.04;
     heroA = a;
+    syncPreview();
     heroPin.style.setProperty('--a', a.toFixed(4));
     heroPin.style.setProperty('--cw', `${w0.toFixed(0)}px`);
     heroPin.style.setProperty('--ch', `${h0.toFixed(0)}px`);
@@ -661,17 +633,6 @@
       }
     });
   });
-
-  /* ---------- Video facade ---------- */
-  $$('.video-facade').forEach(btn => btn.addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.className = 'video-frame';
-    f.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.video}?autoplay=1&rel=0`;
-    f.title = 'Ahsan Nawaz — portfolio overview video';
-    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    f.allowFullscreen = true;
-    btn.replaceWith(f);
-  }));
 
   /* ---------- Cursor, magnetic buttons, tilt ---------- */
   const cursor = $('.cursor'), dot = $('.cursor-dot'), ring = $('.cursor-ring'), cursorLabel = $('.cursor-label');

@@ -29,9 +29,9 @@
   <link rel="preload" href="assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" href="assets/ahsan-rim-800.webp" imagesrcset="assets/ahsan-rim-480.webp 480w, assets/ahsan-rim-800.webp 800w, assets/ahsan-rim-1254.webp 1254w" imagesizes="(max-width: 760px) 70vw, 40vw">
-  <link rel="stylesheet" href="site.css?v=20261222-responsive">
+  <link rel="stylesheet" href="site.css?v=20261223-video">
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="site.js?v=20261222-responsive" defer></script>
+  <script src="site.js?v=20261223-video" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to selected work</a>
@@ -97,10 +97,12 @@
           </div>
         </div>
 
-        <div class="hero-status" aria-hidden="true">
-          <p class="hero-status-head"><span class="hero-status-lights"><i></i><i></i><i></i></span><span>deploy · production</span><b class="hero-status-clock">00:00</b></p>
-          <div class="hero-status-log"></div>
-          <ol class="hero-status-stages"><li>build</li><li>test</li><li>scan</li><li>infra</li><li>deploy</li></ol>
+        <div class="hero-video">
+          <p class="hero-video-head"><span class="hero-video-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>55-second intro</span><button class="hero-video-toggle" type="button" aria-label="Pause preview" hidden></button></p>
+          <a class="hero-video-open" href="assets/promo-full.mp4" data-open-video data-cursor="Play" aria-label="Watch the 55-second intro video with sound">
+            <video class="hero-video-loop" data-src="assets/promo-loop.mp4" poster="assets/promo-poster.webp" width="800" height="450" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+            <span class="hero-video-cta"><i aria-hidden="true"></i><b class="when-preview">Watch with sound</b><b class="when-pill">Watch the 55s intro</b></span>
+          </a>
         </div>
 
         <div class="manifesto" aria-label="About my work">
@@ -418,15 +420,6 @@
           <p>Your investments, in one view. A personal portfolio tracker for stocks, mutual funds, and pensions, with on-device statement imports and private local storage. I built the app and website, and handled the domain, hosting, DNS, SSL, and launch.</p>
           <a class="link-arrow" href="https://oneviewportfolio.com/" target="_blank" rel="noopener noreferrer">Explore OneView <span aria-hidden="true">↗</span></a>
         </article>
-        <article class="side-card side-video" id="video-cv" data-reveal>
-          <p class="side-tag">Portfolio overview · Video</p>
-          <h3>Prefer to watch?</h3>
-          <button class="video-facade" type="button" data-video="hwf9hDE6_Bc" data-cursor="Play" aria-label="Play the portfolio overview video">
-            <img src="https://i.ytimg.com/vi/hwf9hDE6_Bc/hqdefault.jpg" width="480" height="360" alt="" loading="lazy">
-            <span class="video-play" aria-hidden="true"></span>
-          </button>
-          <a class="link-arrow" href="https://www.youtube.com/watch?v=hwf9hDE6_Bc" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a>
-        </article>
       </div>
       <a class="github-band magnetic-soft" href="https://github.com/ahsan2000" target="_blank" rel="noopener noreferrer" data-cursor="Open">
         <span>More on GitHub</span><span aria-hidden="true">github.com/ahsan2000 ↗</span>
@@ -472,5 +465,9 @@
     <span class="dock-avatar"><img src="assets/ahsan-rim-480.webp" width="40" height="40" alt=""><i aria-hidden="true"></i></span>
     <span class="dock-text"><strong>Have a project in mind?</strong><span>Message me on Upwork ↗</span></span>
   </a>
+  <dialog class="video-dialog" id="video-dialog" aria-label="Ahsan Nawaz, 55-second intro video">
+    <button class="video-dialog-close" type="button" aria-label="Close video">×</button>
+    <video controls playsinline preload="none" width="1280" height="720"></video>
+  </dialog>
 </body>
 </html>
