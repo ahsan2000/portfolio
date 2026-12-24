@@ -29,9 +29,9 @@
   <link rel="preload" href="assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" href="assets/ahsan-rim-800.webp" imagesrcset="assets/ahsan-rim-480.webp 480w, assets/ahsan-rim-800.webp 800w, assets/ahsan-rim-1254.webp 1254w" imagesizes="(max-width: 760px) 70vw, 40vw">
-  <link rel="stylesheet" href="site.css?v=20261223-video">
+  <link rel="stylesheet" href="site.css?v=20261224-poster">
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="site.js?v=20261223-video" defer></script>
+  <script src="site.js?v=20261224-poster" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to selected work</a>
@@ -86,23 +86,24 @@
 
         <div class="hero-layer">
           <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>Available for new projects · Remote worldwide</p>
-          <h1 id="hero-title" class="hero-name" aria-label="Ahsan Nawaz, Multi-Cloud and DevOps Engineer">
-            <span class="hero-row" aria-hidden="true" data-letters>Ahsan</span>
-            <span class="hero-row hero-row-2" aria-hidden="true" data-letters>Nawaz</span>
-          </h1>
+          <div class="hero-title">
+            <h1 id="hero-title" class="hero-name" aria-label="Ahsan Nawaz, Multi-Cloud and DevOps Engineer">
+              <span class="hero-row" aria-hidden="true" data-letters>Ahsan</span>
+              <span class="hero-row hero-row-2" aria-hidden="true" data-letters>Nawaz</span>
+            </h1>
+            <div class="hero-video">
+              <a class="hero-video-open" href="assets/promo-full.mp4" data-open-video data-cursor="Play" aria-label="Watch the 55-second intro video with sound">
+                <video class="hero-video-loop" data-src="assets/promo-loop.mp4?v=20261224" poster="assets/promo-poster.webp?v=20261224" width="960" height="540" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+                <span class="hero-video-cta"><i aria-hidden="true"></i><b>Watch the 55s intro</b></span>
+              </a>
+              <button class="hero-video-toggle" type="button" aria-label="Pause preview" hidden></button>
+            </div>
+          </div>
           <div class="hero-foot">
             <p class="hero-role">Multi-Cloud &amp; DevOps Engineer.<br><span>I build it, ship it, and keep it running.</span></p>
             <p class="hero-scroll" aria-hidden="true"><span>Scroll</span><i></i></p>
             <p class="hero-proof"><b>5+</b> years in production<br>Banking · AI · Product teams</p>
           </div>
-        </div>
-
-        <div class="hero-video">
-          <p class="hero-video-head"><span class="hero-video-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>55-second intro</span><button class="hero-video-toggle" type="button" aria-label="Pause preview" hidden></button></p>
-          <a class="hero-video-open" href="assets/promo-full.mp4" data-open-video data-cursor="Play" aria-label="Watch the 55-second intro video with sound">
-            <video class="hero-video-loop" data-src="assets/promo-loop.mp4" poster="assets/promo-poster.webp" width="800" height="450" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-            <span class="hero-video-cta"><i aria-hidden="true"></i><b class="when-preview">Watch with sound</b><b class="when-pill">Watch the 55s intro</b></span>
-          </a>
         </div>
 
         <div class="manifesto" aria-label="About my work">

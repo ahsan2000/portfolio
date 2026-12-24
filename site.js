@@ -202,21 +202,22 @@
     heroA = a;
     syncPreview();
     heroPin.style.setProperty('--a', a.toFixed(4));
+    // Desktop: a large, unclipped portrait stands above the one-line name. Phones: a card that opens up.
+    const open = mob ? 1 - a : 0;
+    const posterD = Math.min(vh * .84, vw * .49); // keeps the shoulders clear of the text on squarer screens
     heroPin.style.setProperty('--cw', `${w0.toFixed(0)}px`);
     heroPin.style.setProperty('--ch', `${h0.toFixed(0)}px`);
-    heroPin.style.setProperty('--it', `${((vh - h0) / 2 * (1 - a)).toFixed(1)}px`);
-    heroPin.style.setProperty('--il', `${((vw - w0) / 2 * (1 - a)).toFixed(1)}px`);
-    heroPin.style.setProperty('--ir', `${(28 * (1 - a)).toFixed(1)}px`);
+    heroPin.style.setProperty('--it', `${((vh - h0) / 2 * open).toFixed(1)}px`);
+    heroPin.style.setProperty('--il', `${((vw - w0) / 2 * open).toFixed(1)}px`);
+    heroPin.style.setProperty('--ir', `${(28 * open).toFixed(1)}px`);
     // Full-bleed end frame: size the photo to the viewport height and drop it so the top of
     // the hair clears the header, instead of centre-cropping a vmax square (which cut the head).
     const D = Math.min(S * 1.06, vh * (mob ? 1.06 : 1.25));
     const tyEnd = (mob ? 72 : 84) - D * .03 - vh / 2 + D / 2;
-    heroPin.style.setProperty('--k', lerp(k0, D / S, a).toFixed(4));
-    heroPin.style.setProperty('--ty', `${(tyEnd * a).toFixed(1)}px`);
-    // Desktop softens the photo under the giant name; phones keep it sharp because the name sits lower.
+    heroPin.style.setProperty('--k', lerp(mob ? k0 : posterD / S, D / S, a).toFixed(4));
+    heroPin.style.setProperty('--ty', `${lerp(mob ? 0 : 84 + vh * .34 - posterD / 2, tyEnd, a).toFixed(1)}px`);
     const focus = smooth(clamp(a / .3));
-    heroPin.style.setProperty('--blur', `${(mob ? 0 : 6 * (1 - focus)).toFixed(2)}px`);
-    heroPin.style.setProperty('--dim', ((mob ? .92 : .78) + (mob ? .08 : .22) * focus).toFixed(3));
+    heroPin.style.setProperty('--dim', (mob ? .92 + .08 * focus : 1).toFixed(3));
     heroPin.style.setProperty('--out', smooth(clamp((p - .9) / .1)).toFixed(4));
     const b = clamp((p - .4) / .46);
     const on = Math.round(b * words.length);
